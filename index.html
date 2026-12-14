@@ -46,14 +46,15 @@ p, li { text-align: justify; hyphens: none; }
 .side a.on i { background: #1a1408; color: var(--gold2); border-color: #1a1408; }
 .side .foot { margin-top: auto; font-size: 11px; color: var(--dim); }
 .side .foot b { display: block; color: var(--gold2); font-size: 13px; }
-.side .foot img { width: 34px; margin-bottom: 10px; display: block; }
+.side .foot img { width: 150px; margin-bottom: 12px; display: block; }
 .main { margin-left: var(--side); position: relative; z-index: 1; }
 .wrap { padding: 0 clamp(20px, 3vw, 48px); }
 
 /* Portada */
 .hero { position: relative; min-height: 600px; display: grid; align-items: center; overflow: hidden; border-bottom: 1px solid rgba(242, 191, 75, .35);
   background: radial-gradient(ellipse at 18% 25%, rgba(242, 191, 75, .28), transparent 45%), linear-gradient(90deg, #2c2b2a, #1d1c1b); }
-.hero .copas { position: absolute; left: 0; bottom: 0; height: 100%; max-width: 50%; object-fit: cover; object-position: right bottom;
+.hero .copas { position: absolute; left: 4%; bottom: 0; height: 100%; aspect-ratio: 505 / 570; max-width: 46%; }
+.hero .copas img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 80%, transparent 100%), linear-gradient(0deg, #000 85%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 80%, transparent 100%); }
 .hero .txt { position: relative; margin-left: 46%; padding: 60px clamp(20px, 3vw, 48px) 110px 0; }
 .hero .k { font-size: 13px; letter-spacing: .32em; font-weight: 700; color: var(--muted); }
@@ -65,7 +66,7 @@ p, li { text-align: justify; hyphens: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); background: rgba(0, 0, 0, .35); }
 .chip b { color: var(--gold); }
-.um { position: absolute; top: 22px; right: 26px; width: 44px; }
+.um { position: absolute; top: 24px; right: 30px; width: 170px; z-index: 2; }
 
 /* KPIs */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: -64px; position: relative; z-index: 3; }
@@ -108,15 +109,15 @@ section { padding: 64px 0 0; scroll-margin-top: 10px; }
 .eco { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
 .eco div { border: 1px solid rgba(242, 191, 75, .35); border-radius: 16px; padding: 14px; background: rgba(0, 0, 0, .25); }
 .eco b { display: flex; align-items: center; gap: 8px; color: var(--gold2); font-size: 14px; margin-bottom: 6px; }
-.eco b svg { width: 22px; height: 22px; }
+.lg { width: 30px; height: 20px; object-fit: contain; flex: none; display: inline-block; }
 .eco p { margin: 0; font-size: 12.5px; color: var(--muted); text-align: left; }
 
 /* KPI vs avance */
 .avz { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .plat { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.plat svg { width: 30px; height: 30px; }
+.plat .lg { width: 38px; height: 25px; }
 .plat h3 { margin: 0; }
-.rings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.rings { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 12px; }
 .ring { text-align: center; border: 1px solid rgba(242, 191, 75, .28); border-radius: 18px; padding: 14px 8px; background: rgba(0, 0, 0, .25); transition: transform .3s; }
 .ring:hover { transform: translateY(-4px); }
 .ring svg { width: 100%; max-width: 120px; display: block; margin: 0 auto 6px; }
@@ -127,6 +128,25 @@ section { padding: 64px 0 0; scroll-margin-top: 10px; }
 .wait { opacity: .55; }
 .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: rgba(247, 227, 166, .12); color: var(--yt); border: 1px solid var(--line); margin-left: auto; }
 
+
+/* Cerveza en movimiento: brillo que fluye y burbujas que suben */
+.fx { position: relative; overflow: hidden; isolation: isolate; }
+.fx > img { animation: sway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.fx::after { content: ''; position: absolute; inset: -20% -60%; z-index: 2; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 224, 143, .28) 47%, rgba(255, 255, 255, .45) 50%, rgba(255, 224, 143, .28) 53%, transparent 60%);
+  animation: flow 4.5s ease-in-out infinite; }
+.fx .bub { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.fx .bub b { position: absolute; bottom: -12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, .95), rgba(255, 236, 170, .55) 45%, rgba(255, 220, 120, .1) 70%); box-shadow: 0 0 6px rgba(255, 230, 150, .6); animation: rise linear infinite; }
+@keyframes flow { 0% { transform: translateX(-60%); } 55%, 100% { transform: translateX(60%); } }
+@keyframes rise { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 12% { opacity: .95; } 50% { transform: translate(6px, -55vh) scale(1); } 100% { transform: translate(-6px, -110vh) scale(1.1); opacity: 0; } }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(.4deg); } }
+/* Borde dorado animado alrededor de la lata y la botella */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.glow { border: 0 !important; padding: 3px; border-radius: 22px; background: conic-gradient(from var(--ang), #3a2a0c 0deg, #f2bf4b 60deg, #fff3c4 90deg, #f2bf4b 120deg, #3a2a0c 200deg, #b8821f 300deg, #3a2a0c 360deg); animation: spin 4s linear infinite; box-shadow: 0 0 28px rgba(242, 191, 75, .35); }
+.glow > img { border-radius: 19px; position: absolute; inset: 3px; width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; object-fit: cover; }
+.glow .bub, .glow::after { inset: 3px; border-radius: 19px; }
+@keyframes spin { to { --ang: 360deg; } }
+
 /* Tablas */
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .tbl th { background: var(--grad); color: #1a1408; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 12px 14px; text-align: center; white-space: nowrap; }
@@ -136,7 +156,7 @@ section { padding: 64px 0 0; scroll-margin-top: 10px; }
 .tbl td:first-child { text-align: left; font-weight: 700; white-space: nowrap; }
 .tbl tr.tot td { font-weight: 800; color: var(--gold2); border-bottom: 0; }
 .tbl .m { display: inline-flex; align-items: center; gap: 8px; }
-.tbl .m svg { width: 22px; height: 22px; }
+.tbl .m .lg { width: 28px; height: 19px; }
 .tbl small { display: block; color: var(--dim); font-size: 11px; font-weight: 600; }
 .bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .09); overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--grad); border-radius: 99px; transition: width 1.4s cubic-bezier(.2, .8, .2, 1); }
@@ -209,7 +229,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   .rol { grid-template-columns: 200px 1fr; } .rol .card:last-child { grid-column: 1 / -1; }
   .aud { grid-template-columns: 1fr 1fr; } .aud .plan { grid-column: 1 / -1; }
   .metas { grid-template-columns: 1fr; }
-  .rings { grid-template-columns: repeat(2, 1fr); }
+  #r-meta { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 980px) {
   :root { --side: 0px; }
@@ -221,7 +241,8 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   body { padding-bottom: 56px; }
   body::before { left: 0; }
   .hero { min-height: 0; }
-  .hero .copas { left: 50%; transform: translateX(-50%); top: 0; bottom: auto; height: 340px; max-width: none; -webkit-mask-image: linear-gradient(0deg, transparent, #000 25%); mask-image: linear-gradient(0deg, transparent, #000 25%); }
+  .hero .copas { left: 50%; transform: translateX(-50%); top: 0; bottom: auto; height: 340px; max-width: none; }
+  .hero .copas img { -webkit-mask-image: linear-gradient(0deg, transparent, #000 25%); mask-image: linear-gradient(0deg, transparent, #000 25%); }
   .hero .txt { margin: 0; padding: 330px 20px 100px; }
   .kpis, .avz, .g2, .rol, .donut, .cre, .yt, .aud { grid-template-columns: 1fr; }
   .rol .img { max-height: 300px; } .rol .card:last-child { grid-column: auto; }
@@ -237,7 +258,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   .card { padding: 18px; }
   .cre dl { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fx::after, .fx .bub { display: none; } .reveal { opacity: 1; transform: none; } * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -254,13 +275,13 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
     <a href="#audiencia"><i>07</i>Audiencia</a>
     <a href="#youtube"><i>08</i>YouTube</a>
   </nav>
-  <div class="foot"><img src="img/um.png" alt="UM">Datos al<b id="fecha2">—</b>Diciembre 2026</div>
+  <div class="foot"><img src="img/logo_cccp_um.png" alt="CCCP UM">Datos al<b id="fecha2">—</b>Diciembre 2026</div>
 </aside>
 
 <div class="main">
 <header class="hero" id="resumen">
-  <img class="copas" src="img/portada_copas.webp" alt="Copas de Cerveza Boreal brindando">
-  <img class="um" src="img/um.png" alt="UM">
+  <div class="copas fx"><img src="img/portada_copas.webp" alt="Copas de Cerveza Boreal brindando"><i class="bub"></i></div>
+  <img class="um" src="img/logo_cccp_um.png" alt="CCCP UM">
   <div class="txt">
     <div class="k">INFORME DE RESULTADOS</div>
     <h1>Plan de medios<br><span class="tag"><i>Heavy Up</i></span><br>Diciembre</h1>
@@ -278,14 +299,14 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 <main class="wrap">
   <section id="racional" class="reveal">
     <div class="rol">
-      <div class="img"><img src="img/vaso.webp" alt="Vaso de Cerveza Boreal"></div>
+      <div class="img fx"><img src="img/vaso.webp" alt="Vaso de Cerveza Boreal"><i class="bub"></i></div>
       <div class="card">
         <h2 class="h2">Racional y <span>rol de medios</span></h2>
         <div class="rule"></div>
         <p class="lead" style="margin:0">La temporada de fiestas es una oportunidad estratégica para fortalecer la conexión de Boreal con sus consumidores, acompañando los momentos de celebración y encuentro. Esta implementación amplifica la presencia de la marca, fortalece su afinidad y la mantiene relevante en la mente del consumidor.</p>
         <div class="eco">
-          <div><b><svg viewBox="0 0 24 24" fill="none" stroke="#f2bf4b" stroke-width="2.2"><path d="M3 15c0-5 2.5-8 5-8 3.5 0 5 8 8 8 2 0 3-1.5 3-4 0-3-1.5-4-3-4-3 0-5 8-8 8-3 0-5-1-5-4"/></svg>Meta</b><p>Generación de alcance, interacción y consumo de video. Contenido: post y video de momentos de consumo.</p></div>
-          <div><b><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#f6f1e7"/><path d="M10 9l5 3-5 3z" fill="#161514"/></svg>YouTube</b><p>Visualización completa del spot y recordación de marca. Contenido: spot de 30 segundos.</p></div>
+          <div><b><img class="lg" src="img/logo_meta.png" alt="Meta">Meta</b><p>Generación de alcance, interacción y consumo de video. Contenido: post y video de momentos de consumo.</p></div>
+          <div><b><svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5l7.5 4.5-7.5 4.5z" fill="#fff"/></svg>YouTube</b><p>Visualización completa del spot y recordación de marca. Contenido: spot de 30 segundos.</p></div>
         </div>
       </div>
       <div class="card items">
@@ -298,13 +319,11 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   <section id="avance" class="reveal">
     <h2 class="h2">KPI <span>vs avance</span></h2>
     <div class="rule"></div>
-    <p class="lead">Cumplimiento de cada indicador planificado para el periodo completo de campaña. El anillo muestra el porcentaje alcanzado a la fecha.</p>
+    <p class="lead">Cumplimiento de cada indicador planificado para el periodo completo de campaña. El anillo muestra el porcentaje alcanzado a la fecha. *Presupuesto no incluye comisión ni IVA.</p>
     <div class="avz">
-      <div class="card"><div class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="#f2bf4b" stroke-width="2.2"><path d="M3 15c0-5 2.5-8 5-8 3.5 0 5 8 8 8 2 0 3-1.5 3-4 0-3-1.5-4-3-4-3 0-5 8-8 8-3 0-5-1-5-4"/></svg><h3>Meta FB/IG</h3><span class="pill" style="color:var(--gold2)">Activa</span></div><div class="rings" id="r-meta"></div></div>
-      <div class="card"><div class="plat"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#f6f1e7"/><path d="M10 9l5 3-5 3z" fill="#161514"/></svg><h3>YouTube</h3><span class="pill" id="yt-pill">En aprobación</span></div><div class="rings" id="r-yt"></div></div>
+      <div class="card"><div class="plat"><img class="lg" src="img/logo_meta.png" alt="Meta"><h3>Meta FB/IG</h3><span class="pill" style="color:var(--gold2)">Activa</span></div><div class="rings" id="r-meta"></div></div>
+      <div class="card"><div class="plat"><svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5l7.5 4.5-7.5 4.5z" fill="#fff"/></svg><h3>YouTube</h3><span class="pill" id="yt-pill">En aprobación</span></div><div class="rings" id="r-yt" style="--n:3"></div></div>
     </div>
-    <div class="card scroll" style="margin-top:20px"><h3>KPI · Media Flow</h3><table class="tbl" id="tbl-kpi" style="margin-top:12px"></table>
-      <p class="note">*Presupuesto no incluye comisión ni IVA. La inversión ejecutada es el costo reportado por la plataforma.</p></div>
   </section>
 
   <section id="inversion" class="reveal">
@@ -343,7 +362,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/></svg></div><div><h4>Premium beer | Gastronomía</h4><p>Foodie, café, gastronomía, cerveza artesanal, cerveza premium, mixología, steakhouse.</p></div></div>
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-3 3 3 0 0 1 4 3"/></svg></div><div><h4>Marcas internacionales</h4><p>Budweiser, Corona, Heineken, Guinness, Stella Artois, Brahma, Michelob Ultra, Modelo Especial, Blue Moon.</p></div></div>
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 7v13M15 7v13"/></svg></div><div><h4>Lifestyle</h4><p>Lifestyle, roadtrips, viajeros frecuentes.</p></div></div>
-      </div><div><img src="img/botella.webp" alt="Botella de Cerveza Boreal"></div></div>
+      </div><div class="glow fx"><img src="img/botella.webp" alt="Botella de Cerveza Boreal"><i class="bub"></i></div></div>
       <div class="card"><h3>Género</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="a-gen"></div>
         <h3 style="margin-top:22px">Edad</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="a-edad"></div></div>
       <div class="card"><h3>Departamento</h3><p class="note" style="margin:0 0 12px">Alcance en Meta · principales 10</p><div class="rows" id="a-reg"></div></div>
@@ -363,7 +382,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
         </div>
       </div>
       <div class="card"><h3>Estado de la pauta</h3><div id="yt-status"></div></div>
-      <div class="img"><img src="img/lata.webp" alt="Lata de Cerveza Boreal"></div>
+      <div class="img glow fx"><img src="img/lata.webp" alt="Lata de Cerveza Boreal"><i class="bub"></i></div>
     </div>
   </section>
 </main>
@@ -372,7 +391,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 <footer>Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</footer>
 </div>
 
-<script src="datos.js?v=202612141900"></script>
+<script src="datos.js?v=202612142000"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -389,8 +408,8 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
     fecha: (s) => { const [y, m, d] = s.split('-'); return +d + ' ' + MES[+m - 1]; },
   };
   const el = (id) => document.getElementById(id);
-  const icoMeta = '<svg viewBox="0 0 24 24" fill="none" stroke="#f2bf4b" stroke-width="2.2"><path d="M3 15c0-5 2.5-8 5-8 3.5 0 5 8 8 8 2 0 3-1.5 3-4 0-3-1.5-4-3-4-3 0-5 8-8 8-3 0-5-1-5-4"/></svg>';
-  const icoYt = '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#f6f1e7"/><path d="M10 9l5 3-5 3z" fill="#161514"/></svg>';
+  const icoMeta = '<img class="lg" src="img/logo_meta.png" alt="Meta">';
+  const icoYt = '<svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5l7.5 4.5-7.5 4.5z" fill="#fff"/></svg>';
   const enCurso = B.en_curso, ytOn = B.youtube.activo;
   el('fecha').textContent = F.fecha(B.actualizado) + (enCurso ? ' (en curso)' : '');
   el('fecha2').textContent = F.fecha(B.actualizado) + (enCurso ? ' (en curso)' : '');
@@ -422,19 +441,9 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   ].join('');
   el('r-yt').innerHTML = [
     ring('Views', '—', F.int(PLAN.yt.views), 0, true), ring('Impresiones', '—', F.int(PLAN.yt.impresiones), 0, true),
-    ring('Inversión', '$0.00', F.usd0(PLAN.yt.budget), 0, true), ring('VTR', '—', 'por definir', 0, true),
+    ring('Inversión', '$0.00', F.usd0(PLAN.yt.budget), 0, true),
   ].join('');
   if (ytOn) el('yt-pill').textContent = 'Activa';
-
-  // KPI Media Flow
-  const av = (a, b) => `${bar(a / b)}<small style="margin-top:4px">${F.pct(a / b)} de avance</small>`;
-  el('tbl-kpi').innerHTML = `<tr><th>Medio</th><th>Budget</th><th>Planning</th><th>Proyección</th><th>Alcance / Views</th><th>Impresiones</th><th>KPI</th></tr>
-    <tr><td><span class="m">${icoMeta}Meta FB/IG</span></td><td class="num">${F.usd0(PLAN.meta.budget)}<small>Ejecutado ${F.usd(M.costo)}</small></td><td class="num">CPM ${F.usd(PLAN.meta.cpm)}<small>Real ${F.usd(M.cpm)}</small></td>
-      <td class="num">Alcance ${F.int(PLAN.meta.alcance)}<small>Impresiones ${F.int(PLAN.meta.impresiones)}</small></td>
-      <td class="num">${F.int(M.alcance)}${av(M.alcance, PLAN.meta.alcance)}</td><td class="num">${F.int(M.impresiones)}${av(M.impresiones, PLAN.meta.impresiones)}</td><td>Alcance | Frec.<small>Frecuencia ${M.frecuencia.toFixed(2)}</small></td></tr>
-    <tr><td><span class="m">${icoYt}YouTube</span></td><td class="num">${F.usd0(PLAN.yt.budget)}<small>Ejecutado $0.00</small></td><td class="num">CPM ${F.usd(PLAN.yt.cpm)}</td>
-      <td class="num">Views ${F.int(PLAN.yt.views)}<small>Impresiones ${F.int(PLAN.yt.impresiones)}</small></td>
-      <td colspan="2"><span class="pill" style="margin:0">Videos en aprobación</span></td><td>Views | VTR</td></tr>`;
 
   // Dona SOI
   const arc = (cx, cy, r, a0, a1) => { const p = (a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0}A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}`; };
@@ -513,6 +522,13 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
     <table class="tbl" style="margin-top:14px"><tr><th>Indicador</th><th>Plan</th></tr>
     <tr><td>Inversión</td><td class="num">${F.usd0(PLAN.yt.budget)}</td></tr><tr><td>Sem 1 – Sem 2</td><td class="num">$600</td></tr><tr><td>Sem 3 – Sem 4</td><td class="num">$400</td></tr>
     <tr><td>Views</td><td class="num">${F.int(PLAN.yt.views)}</td></tr><tr><td>Impresiones</td><td class="num">${F.int(PLAN.yt.impresiones)}</td></tr><tr><td>Contenido</td><td>Spot de 30 s</td></tr></table>`;
+
+
+  // Burbujas que suben en las imágenes de cerveza
+  document.querySelectorAll('.fx .bub').forEach((b) => {
+    const n = b.parentElement.classList.contains('copas') ? 26 : 16;
+    b.innerHTML = Array.from({ length: n }, () => { const z = 3 + Math.random() * 7; return `<b style="left:${8 + Math.random() * 84}%;width:${z}px;height:${z}px;animation-duration:${5 + Math.random() * 6}s;animation-delay:-${Math.random() * 10}s"></b>`; }).join('');
+  });
 
   // Animaciones al entrar en pantalla
   const count = (b) => { const n = +b.dataset.n, f = b.dataset.f, t0 = performance.now(), d = 1300;
