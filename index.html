@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boreal · Heavy Up Diciembre 2026</title>
-<meta name="description" content="Resultados del plan de medios adicional de Cerveza Boreal para la temporada de fiestas.">
+<title>Boreal · Reporte de pauta digital Heavy Up</title>
+<meta name="description" content="Reporte de pauta digital del Heavy Up de Cerveza Boreal para la temporada de fiestas.">
 <meta property="og:title" content="Boreal · Heavy Up Diciembre 2026">
-<meta property="og:description" content="Resultados del plan de medios adicional de Cerveza Boreal para la temporada de fiestas.">
+<meta property="og:description" content="Reporte de pauta digital del Heavy Up de Cerveza Boreal para la temporada de fiestas.">
 <meta property="og:image" content="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/img/preview.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#151413">
@@ -37,6 +37,10 @@ p, li { text-align: justify; hyphens: none; }
 .side { position: fixed; inset: 0 auto 0 0; width: var(--side); z-index: 30; background: linear-gradient(180deg, rgba(10, 9, 8, .97), rgba(20, 17, 12, .97)); border-right: 1px solid rgba(242, 191, 75, .35); display: flex; flex-direction: column; padding: 26px 18px; }
 .side .brand { font-weight: 900; letter-spacing: .08em; font-size: 15px; line-height: 1.25; }
 .side .brand span { display: block; color: var(--gold); font-style: italic; font-size: 22px; }
+.side .brand .bl { background: #f6efe1; border-radius: 14px; padding: 10px 16px; margin-bottom: 10px; box-shadow: 0 0 0 1px rgba(242, 191, 75, .5); }
+.side .brand .bl img { width: 100%; display: block; }
+.hero .hb { position: absolute; top: 18px; right: 222px; z-index: 2; background: #f6efe1; border-radius: 14px; padding: 8px 14px; box-shadow: 0 0 0 1px rgba(242, 191, 75, .5); }
+.hero .hb img { width: 92px; display: block; }
 .side .rule { width: 100%; margin: 14px 0 18px; }
 .side nav { display: grid; gap: 4px; }
 .side a { display: flex; align-items: center; gap: 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 10px; border-radius: 12px; transition: .25s; }
@@ -53,8 +57,8 @@ p, li { text-align: justify; hyphens: none; }
 /* Portada */
 .hero { position: relative; min-height: 600px; display: grid; align-items: center; overflow: hidden; border-bottom: 1px solid rgba(242, 191, 75, .35);
   background: radial-gradient(ellipse at 18% 25%, rgba(242, 191, 75, .28), transparent 45%), linear-gradient(90deg, #2c2b2a, #1d1c1b); }
-.hero .copas { position: absolute; left: 3%; bottom: 0; height: 96%; aspect-ratio: 550 / 570; max-width: 46%; }
-.hero .copas img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; filter: drop-shadow(0 10px 40px rgba(242, 191, 75, .25)); }
+.hero .copas { position: absolute; left: 3%; top: 2%; height: 86%; aspect-ratio: 550 / 570; max-width: 46%; }
+.hero .copas img { width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block; filter: drop-shadow(0 10px 40px rgba(242, 191, 75, .25)); -webkit-mask-image: linear-gradient(0deg, transparent, #000 22%); mask-image: linear-gradient(0deg, transparent, #000 22%); }
 .hero .txt { position: relative; margin-left: 46%; padding: 60px clamp(20px, 3vw, 48px) 110px 0; }
 .hero .k { font-size: 13px; letter-spacing: .32em; font-weight: 700; color: var(--muted); }
 .hero h1 { margin: 10px 0 6px; font-weight: 900; font-size: clamp(36px, 4.2vw, 60px); line-height: 1.04; text-transform: uppercase; }
@@ -254,6 +258,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   .hero .copas { left: 50%; transform: translateX(-50%); top: 0; bottom: auto; height: 340px; max-width: none; }
   .hero .copas img { -webkit-mask-image: linear-gradient(0deg, transparent, #000 30%); mask-image: linear-gradient(0deg, transparent, #000 30%); }
   .hero .txt { margin: 0; padding: 330px 20px 100px; }
+  .hero .hb { left: 16px; right: auto; top: 16px; } .hero .hb img { width: 70px; }
   .kpis, .avz, .g2, .rol, .donut, .cre, .yt, .aud { grid-template-columns: 1fr; }
   .rol .img { max-height: 300px; } .rol .card:last-child { grid-column: auto; }
   .yt .img { display: none; }
@@ -273,7 +278,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 </head>
 <body>
 <aside class="side">
-  <div class="brand">CERVEZA BOREAL<span>Heavy Up</span></div>
+  <div class="brand"><span class="bl"><img src="img/logo_boreal.png" alt="Cerveza Boreal"></span><span>Heavy Up</span></div>
   <div class="rule"></div>
   <nav>
     <a href="#resumen"><i>01</i>Resumen</a>
@@ -291,10 +296,11 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 <div class="main">
 <header class="hero" id="resumen">
   <div class="copas fx"><img src="img/portada_copas.webp" alt="Copas de Cerveza Boreal brindando"><i class="bub"></i></div>
+  <span class="hb"><img src="img/logo_boreal.png" alt="Cerveza Boreal"></span>
   <img class="um" src="img/logo_cccp_um.png" alt="CCCP UM">
   <div class="txt">
-    <div class="k">INFORME DE RESULTADOS</div>
-    <h1>Plan de medios<br><span class="tag"><i>Heavy Up</i></span><br>Diciembre</h1>
+    <div class="k">CERVEZA BOREAL</div>
+    <h1>Reporte de<br>pauta digital<br><span class="tag"><i>Heavy Up</i></span><br>Diciembre</h1>
     <p class="sub">Pauta adicional para acompañar la temporada de fiestas y fortalecer la conexión de Boreal con sus consumidores en Meta y YouTube.</p>
     <div class="chips">
       <span class="chip">Inversión plan <b>$2,500</b></span>
@@ -401,7 +407,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 <footer>Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</footer>
 </div>
 
-<script src="datos.js?v=202612142200"></script>
+<script src="datos.js?v=202612142300"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
