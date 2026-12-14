@@ -392,7 +392,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 <footer>Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</footer>
 </div>
 
-<script src="datos.js?v=202612142100"></script>
+<script src="datos.js?v=202612142110"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -509,7 +509,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
       <p class="note">Anuncio: ${c.anuncio}</p>` : ''}<div class="foam"></div></div>`;
 
   // Audiencia
-  const lab = { male: 'Hombres', female: 'Mujeres', unknown: 'Sin definir' };
+  const lab = { male: 'Hombres', female: 'Mujeres', unknown: 'Desconocido' };
   const rows = (arr, id, n, map, keep) => {
     const a = keep ? arr.slice() : arr.slice().sort((p, q) => q.alcance - p.alcance).slice(0, n), t = arr.reduce((s, v) => s + v.alcance, 0) || 1, m = Math.max(...a.map((v) => v.alcance), 1);
     el(id).innerHTML = a.map((v) => `<div class="row"><span title="${v.nombre}">${map ? map(v.nombre) : v.nombre}</span>${bar(v.alcance / m)}<b class="num">${F.pct(v.alcance / t)}</b></div>`).join('');
