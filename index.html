@@ -469,6 +469,15 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 .blk + .blk > .sub-t:first-child, .blk > .sub-t:first-child { margin-top: 30px; }
 @media (max-width: 980px) { .side a.sub { display: none; } }
 </style>
+<style id="img-completas">
+/* Producto completo: la imagen se ve entera y el espacio sobrante se llena con la misma imagen desenfocada */
+.full { position: relative; overflow: hidden; background: #0e0b07; }
+.full::before { content: ""; position: absolute; inset: -30px; background: var(--bf) center / cover no-repeat; filter: blur(22px) brightness(.55) saturate(1.2); z-index: 0; }
+.full > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; z-index: 1; border-radius: 0 !important; }
+.full > .bub { z-index: 2; }
+.aud1 { grid-template-columns: minmax(0, 1fr) 260px !important; grid-auto-rows: minmax(382px, auto) !important; }
+.rol .full { min-height: 400px; }
+</style>
 </head>
 <body>
 <aside class="side">
@@ -517,7 +526,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 <main class="wrap">
   <section id="racional" class="reveal">
     <div class="rol">
-      <div class="img fx"><img src="img/vaso.webp" alt="Vaso de Cerveza Boreal"><i class="bub"></i></div>
+      <div class="img fx full" style="--bf:url(img/vaso.webp)"><img src="img/vaso.webp" alt="Vaso de Cerveza Boreal"><i class="bub"></i></div>
       <div class="card">
         <h2 class="h2">Racional y <span>rol de medios</span></h2>
         <div class="rule"></div>
@@ -539,7 +548,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-3 3 3 0 0 1 4 3"/></svg></div><div><h4>Marcas internacionales</h4><p>Budweiser, Corona, Heineken, Guinness, Stella Artois, Brahma, Michelob Ultra, Modelo Especial, Blue Moon.</p></div></div>
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 7v13M15 7v13"/></svg></div><div><h4>Lifestyle</h4><p>Lifestyle, roadtrips, viajeros frecuentes.</p></div></div>
       </div></div>
-      <div class="glow fx"><img src="img/botella.webp" alt="Botella de Cerveza Boreal"><i class="bub"></i></div>
+      <div class="glow fx full" style="--bf:url(img/botella.webp)"><img src="img/botella.webp" alt="Botella de Cerveza Boreal"><i class="bub"></i></div>
     </div>
   </section>
 
@@ -625,7 +634,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
         </div>
       </div>
       <div class="card"><h3>Estado de la pauta</h3><div id="yt-status"></div></div>
-      <div class="img glow fx"><img src="img/lata.webp" alt="Lata de Cerveza Boreal"><i class="bub"></i></div>
+      <div class="img glow fx full" style="--bf:url(img/lata.webp)"><img src="img/lata.webp" alt="Lata de Cerveza Boreal"><i class="bub"></i></div>
     </div>
     <div class="metas" style="margin-top:20px">
       <div class="card"><h3>Indicadores</h3><div class="mets" id="mets-yt" style="margin-top:12px"></div></div>
@@ -662,7 +671,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 <footer class="wrap"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#b8821f" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#b8821f" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#b8821f"/></svg><p><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Uso interno; no distribuir sin autorización.</p></div></footer>
 </div>
 
-<script src="datos.js?v=202612152000"></script>
+<script src="datos.js?v=202612152100"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
