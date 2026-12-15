@@ -67,6 +67,19 @@ for r in gr:
     v = vids.setdefault(g(r, 18), {'id': g(r, 18), 'url': g(r, 17), 'views': 0, 'impresiones': 0})
     v['views'] += num(g(r, 19)); v['impresiones'] += num(g(r, 21)); v['costo'] = round(v.get('costo', 0) + num(g(r, 19)) * num(g(r, 20)), 2)
     v['desde'] = min(v.get('desde', g(r, 16)), g(r, 16)); v['hasta'] = max(v.get('hasta', g(r, 16)), g(r, 16))
+# Títulos de los videos (oEmbed de YouTube, guardados en datos/yt_titulos.json)
+TP = os.path.join(D, 'yt_titulos.json')
+tit = json.load(open(TP)) if os.path.exists(TP) else {}
+for vid in vids:
+    if vid not in tit:
+        try:
+            import urllib.request
+            u = 'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + vid
+            tit[vid] = json.load(urllib.request.urlopen(u, timeout=10))['title']
+        except Exception:
+            pass
+    if vid in tit: vids[vid]['titulo'] = tit[vid]
+json.dump(tit, open(TP, 'w'), ensure_ascii=False, indent=1)
 def ybloque(cn, ci, cv):
     out = collections.OrderedDict()
     for r in gr:

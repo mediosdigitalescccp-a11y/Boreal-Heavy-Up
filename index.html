@@ -424,7 +424,6 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 .ytv dd { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: var(--gold2); }
 .ytv .sh { margin-top: 14px; font-size: 12px; color: var(--muted); }
 .ytv .sh .bar { margin-top: 6px; }
-.aud-h { margin: -4px 0 16px; }
 .gdon { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
 .gdon svg { width: 100%; display: block; }
 .gdon ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -442,6 +441,20 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 #soi .m .lg { display: none; } #soi .tbl th { font-size: 10px; letter-spacing: 0; padding-left: 6px; padding-right: 6px; } #soi .tbl th:nth-child(3), #soi .tbl td:nth-child(3) { width: 15%; }
 @media (max-width: 980px) { .donut { grid-template-columns: 1fr; } }
 #soi .tbl small { display: block; font-size: 10.5px; white-space: normal; }
+.sub-t { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold2); margin: 30px 0 14px; display: flex; align-items: center; gap: 12px; }
+.sub-t::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(242, 191, 75, .45), transparent); }
+.pf-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pf-h .lg { height: .8em; width: auto; }
+.audp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.aud1 { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: stretch; grid-auto-rows: minmax(300px, auto); } .aud1 .plan { display: flex !important; align-items: center; }
+.aud1 .plan .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-content: center; }
+.aud1 .plan .item { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; } .aud1 .plan p { text-align: left; }
+.aud1 .plan { display: block; min-height: 0; }
+.aud1 .glow { position: relative; min-height: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+.aud1 .glow > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 8% !important; }
+.tbl.dly td, .tbl.dly th { white-space: nowrap; }
+.ytv .bd h4 { font-size: 17px; }
+@media (max-width: 980px) { .audp, .aud1, .aud1 .plan .items { grid-template-columns: 1fr; } .aud1 .glow { display: none; } }
 </style>
 </head>
 <body>
@@ -454,10 +467,9 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     <a href="#avance"><i>03</i>KPI vs avance</a>
     <a href="#hallazgos"><i>04</i>Hallazgos</a>
     <a href="#inversion"><i>05</i>Inversión</a>
-    <a href="#meta"><i>06</i>Meta</a>
-    <a href="#creativo"><i>07</i>Creativo</a>
-    <a href="#audiencia"><i>08</i>Audiencia</a>
-    <a href="#youtube"><i>09</i>YouTube</a>
+    <a href="#audiencia"><i>06</i>Audiencias</a>
+    <a href="#meta"><i>07</i>Meta</a>
+    <a href="#youtube"><i>08</i>YouTube</a>
   </nav>
   <div class="foot"><img src="img/logo_cccp_um.png" alt="CCCP UM">Datos al<b id="fecha2">—</b>Diciembre 2026</div>
 </aside>
@@ -532,8 +544,21 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       <p class="note" id="n-pf" style="margin:0 0 6px"></p><div class="keys"><span><i style="background:linear-gradient(#ffe08f,#b8821f)"></i>Meta</span><span><i style="background:linear-gradient(#ff7a6b,#c4302b)"></i>YouTube</span></div><div class="cv" id="c-pf"></div></div>
   </section>
 
+  <section id="audiencia" class="reveal">
+    <h2 class="h2">Audiencias <span>objetivo</span></h2>
+    <div class="rule"></div>
+    <div class="aud1">
+      <div class="card plan"><div class="items">
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/></svg></div><div><h4>Premium beer | Gastronomía</h4><p>Foodie, café, gastronomía, cerveza artesanal, cerveza premium, mixología, steakhouse.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-3 3 3 0 0 1 4 3"/></svg></div><div><h4>Marcas internacionales</h4><p>Budweiser, Corona, Heineken, Guinness, Stella Artois, Brahma, Michelob Ultra, Modelo Especial, Blue Moon.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 7v13M15 7v13"/></svg></div><div><h4>Lifestyle</h4><p>Lifestyle, roadtrips, viajeros frecuentes.</p></div></div>
+      </div></div>
+      <div class="glow fx"><img src="img/botella.webp" alt="Botella de Cerveza Boreal"><i class="bub"></i></div>
+    </div>
+  </section>
+
   <section id="meta" class="reveal">
-    <h2 class="h2">Resultados en <span>Meta</span></h2>
+    <h2 class="h2 pf-h"><img class="lg" src="img/logo_meta.png" alt="">Meta · <span>Facebook e Instagram</span></h2>
     <div class="rule"></div>
     <div class="metas">
       <div class="card"><h3>Indicadores</h3><div class="mets" id="mets" style="margin-top:12px"></div></div>
@@ -543,35 +568,20 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       <div class="card chart"><h3>Alcance vs impresiones</h3><p class="note" style="margin:0 0 10px">Barra dorada: impresiones del día; barra clara: alcance del día. La distancia entre ambas es la frecuencia.</p><div class="cv" id="c-ai"></div></div>
       <div class="card chart"><h3>Interacciones vs CPM</h3><p class="note" style="margin:0 0 10px">Barras: interacciones del día; línea: costo por mil impresiones (eje derecho).</p><div class="cv" id="c-icpm"></div></div>
     </div>
-  </section>
-
-  <section id="creativo" class="reveal">
-    <h2 class="h2">Creativos <span>en pauta</span></h2>
-    <div class="rule"></div>
-    <h3 class="pf-t"><img class="lg" src="img/logo_meta.png" alt="">Meta · Facebook e Instagram</h3>
+    <h3 class="sub-t">Creativo</h3>
     <div class="card cre" id="cre"></div>
-    <h3 class="pf-t" style="margin-top:28px"><svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg>YouTube · Placements Google</h3>
-    <div class="ytc" id="cre-yt"></div>
-  </section>
-
-  <section id="audiencia" class="reveal">
-    <h2 class="h2">Audiencias <span>objetivo</span></h2>
-    <div class="rule"></div>
-    <div class="ch-h aud-h"><p class="note" id="n-aud" style="margin:0"></p><div class="seg" id="seg-aud"></div></div>
-    <div class="aud">
-      <div class="card plan"><div class="items">
-        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/></svg></div><div><h4>Premium beer | Gastronomía</h4><p>Foodie, café, gastronomía, cerveza artesanal, cerveza premium, mixología, steakhouse.</p></div></div>
-        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-3 3 3 0 0 1 4 3"/></svg></div><div><h4>Marcas internacionales</h4><p>Budweiser, Corona, Heineken, Guinness, Stella Artois, Brahma, Michelob Ultra, Modelo Especial, Blue Moon.</p></div></div>
-        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 7v13M15 7v13"/></svg></div><div><h4>Lifestyle</h4><p>Lifestyle, roadtrips, viajeros frecuentes.</p></div></div>
-      </div><div class="glow fx"><img src="img/botella.webp" alt="Botella de Cerveza Boreal"><i class="bub"></i></div></div>
-      <div class="card"><h3>Género</h3><p class="note a-m" style="margin:0 0 12px">Alcance en Meta</p><div class="gdon" id="a-gen"></div>
-        <h3 style="margin-top:22px">Edad</h3><p class="note a-m" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="a-edad"></div></div>
-      <div class="card"><h3>Departamento</h3><p class="note" id="a-rn" style="margin:0 0 12px">Alcance en Meta · principales 10</p><div class="rows" id="a-reg"></div></div>
+    <h3 class="sub-t">Audiencia</h3>
+    <div class="audp">
+      <div class="card"><h3>Género</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="gdon" id="am-gen"></div>
+        <h3 style="margin-top:24px">Edad</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="am-edad"></div></div>
+      <div class="card"><h3>Departamento</h3><p class="note" style="margin:0 0 12px">Alcance en Meta · principales 10</p><div class="rows" id="am-reg"></div></div>
     </div>
+    <h3 class="sub-t">Entrega diaria</h3>
+    <div class="card scroll"><table class="tbl dly" id="md-dly"></table><p class="note" id="md-dly-n" style="margin:10px 0 0"></p></div>
   </section>
 
   <section id="youtube" class="reveal">
-    <h2 class="h2">YouTube · <span>Placements Google</span></h2>
+    <h2 class="h2 pf-h"><svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg>YouTube · <span>Placements Google</span></h2>
     <div class="rule"></div>
     <div class="yt">
       <div class="card"><h3>Placements</h3>
@@ -593,6 +603,16 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       <div class="card chart"><h3>Views vs costo</h3><p class="note" style="margin:0 0 10px">Barras: views del día; línea: costo por view (eje derecho).</p><div class="cv" id="c-yvc"></div></div>
       <div class="card chart"><h3>Views vs impresiones</h3><p class="note" style="margin:0 0 10px">Barra dorada: impresiones del día; barra clara: views. La relación entre ambas es el VTR.</p><div class="cv" id="c-yvi"></div></div>
     </div>
+    <h3 class="sub-t">Creativos</h3>
+    <div class="ytc" id="cre-yt"></div>
+    <h3 class="sub-t">Audiencia</h3>
+    <div class="audp">
+      <div class="card"><h3>Género</h3><p class="note" style="margin:0 0 12px">Impresiones en YouTube</p><div class="gdon" id="ay-gen"></div>
+        <h3 style="margin-top:24px">Edad</h3><p class="note" style="margin:0 0 12px">Impresiones en YouTube</p><div class="rows" id="ay-edad"></div></div>
+      <div class="card"><h3>Departamento</h3><p class="note" style="margin:0 0 12px">Impresiones en YouTube · principales 10</p><div class="rows" id="ay-reg"></div></div>
+    </div>
+    <h3 class="sub-t">Entrega diaria</h3>
+    <div class="card scroll"><table class="tbl dly" id="yd-dly"></table><p class="note" id="yd-dly-n" style="margin:10px 0 0"></p></div>
   </section>
 </main>
 
@@ -600,7 +620,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 <footer class="wrap"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#b8821f" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#b8821f" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#b8821f"/></svg><p><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Uso interno; no distribuir sin autorización.</p></div></footer>
 </div>
 
-<script src="datos.js?v=202612151800"></script>
+<script src="datos.js?v=202612151900"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -820,8 +840,8 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 
   // Creativos de YouTube
   { const V = (Y.videos || []).slice().sort((a, b) => b.views - a.views), tv = V.reduce((t, v) => t + v.views, 0) || 1;
-    el('cre-yt').innerHTML = V.length ? V.map((v, i) => `<div class="card ytv"><div class="th" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" role="button" tabindex="0" aria-label="Reproducir video ${i + 1}"><i></i><em>Video ${i + 1}</em></div>
-      <div class="bd"><h4>Spot Heavy Up · Video ${i + 1}</h4><p class="note" style="margin:0">${F.fecha(v.desde)}${v.hasta !== v.desde ? ' – ' + F.fecha(v.hasta) : ''} · <a href="${v.url}" target="_blank" rel="noopener" style="color:var(--gold2)">Ver en YouTube</a></p>
+    el('cre-yt').innerHTML = V.length ? V.map((v, i) => `<div class="card ytv"><div class="th" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" role="button" tabindex="0" aria-label="Reproducir ${v.titulo || 'video'}"><i></i><em>Video ${i + 1}</em></div>
+      <div class="bd"><h4>${v.titulo || 'Spot Heavy Up'}</h4><p class="note" style="margin:0">${F.fecha(v.desde)}${v.hasta !== v.desde ? ' – ' + F.fecha(v.hasta) : ''} · <a href="${v.url}" target="_blank" rel="noopener" style="color:var(--gold2)">Ver en YouTube</a></p>
       <dl><div><dt>Views</dt><dd class="num">${F.int(v.views)}</dd></div><div><dt>Impresiones</dt><dd class="num">${F.int(v.impresiones)}</dd></div><div><dt>VTR</dt><dd class="num">${F.pct(v.impresiones ? v.views / v.impresiones : 0)}</dd></div>
       <div><dt>Inversión</dt><dd class="num">${F.usd(v.costo)}</dd></div><div><dt>CPV</dt><dd class="num">$${(v.views ? v.costo / v.views : 0).toFixed(3)}</dd></div><div><dt>CPM</dt><dd class="num">${F.usd(v.impresiones ? v.costo / v.impresiones * 1000 : 0)}</dd></div></dl>
       <div class="sh">Participación en las views de YouTube: <b style="color:var(--gold2)">${F.pct(v.views / tv)}</b>${bar(v.views / tv)}</div></div></div>`).join('')
@@ -844,14 +864,23 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       return { nm, f, d: `M${x0} ${y0}A46 46 0 ${big} 1 ${x1} ${y1}`, c: C[nm] || '#b8821f' }; });
     return `<svg viewBox="0 0 120 120" role="img" aria-label="Género">${segs.filter((x) => x.f > 0).map((x) => `<path d="${x.d}" fill="none" stroke="${x.c}" stroke-width="18"/>`).join('')}<text x="60" y="65" text-anchor="middle" fill="#ffd979" font-size="15" font-weight="800" font-family="Montserrat">${F.pct(segs.sort((p, q) => q.f - p.f)[0].f)}</text></svg>
       <ul>${segs.map((x) => `<li><i style="background:${x.c}"></i>${x.nm}<b>${F.pct(x.f)}</b></li>`).join('')}</ul>`; };
-  const AU = { meta: [B.audiencia, 'alcance', 'Alcance en Meta', 'Meta se mide por alcance (usuarios).'], yt: [Y.audiencia || { genero: [], edad: [], region: [] }, 'impresiones', 'Impresiones en YouTube', 'YouTube se mide por impresiones.'] };
-  const drawAud = (o) => { const [A, k, txt] = AU[o[0]];
-    if (!A.genero.length) { el('a-gen').innerHTML = el('a-edad').innerHTML = el('a-reg').innerHTML = '<p class="note">Sin datos todavía.</p>'; return; }
-    document.querySelectorAll('.a-m').forEach((x) => { x.textContent = txt; }); el('a-rn').textContent = txt + ' · principales 10';
-    el('a-gen').innerHTML = donaG(A.genero, k);
-    rows(A.edad.slice().sort((p, q) => edN(p.nombre).localeCompare(edN(q.nombre))), 'a-edad', 9, edN, true, k);
-    rows(A.region.filter((v) => !/^Unknown$/.test(v.nombre)), 'a-reg', 10, regN, false, k); requestAnimationFrame(() => { if (el('audiencia').classList.contains('in')) fire(el('audiencia')); }); };
-  segm('seg-aud', 'n-aud', [['meta', 'Meta', AU.meta[3]], ['yt', 'YouTube', AU.yt[3]]].slice(0, ytOn ? 2 : 1), drawAud)();
+  const drawAudP = (pfx, A, k) => {
+    if (!A || !A.genero.length) { [pfx + '-gen', pfx + '-edad', pfx + '-reg'].forEach((i) => { el(i).innerHTML = '<p class="note">Sin datos todavía.</p>'; }); return; }
+    el(pfx + '-gen').innerHTML = donaG(A.genero, k);
+    rows(A.edad.slice().sort((p2, q) => edN(p2.nombre).localeCompare(edN(q.nombre))), pfx + '-edad', 9, edN, true, k);
+    rows(A.region.filter((v) => !/^Unknown$/.test(v.nombre)), pfx + '-reg', 10, regN, false, k);
+  };
+  drawAudP('am', B.audiencia, 'alcance'); drawAudP('ay', Y.audiencia, 'impresiones');
+
+  // Entrega diaria por plataforma
+  { const fd = (d) => F.fecha(d.fecha) + (d.fecha === B.actualizado && enCurso ? '*' : '');
+    const md = porDia(B.diario).slice().reverse();
+    el('md-dly').innerHTML = `<tr><th>Fecha</th><th>Alcance</th><th>Impresiones</th><th>Frecuencia</th><th>Interacciones</th><th>Views</th><th>Inversión</th><th>CPM</th></tr>` + md.map((d) => `<tr><td>${fd(d)}</td><td class="num">${F.int(d.alcance)}</td><td class="num">${F.int(d.impresiones)}</td><td class="num">${d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'}</td><td class="num">${F.int(d.interacciones)}</td><td class="num">${F.int(d.reproducciones)}</td><td class="num">${F.usd(d.costo)}</td><td class="num">${d.impresiones ? F.usd(d.costo / d.impresiones * 1000) : '—'}</td></tr>`).join('');
+    el('md-dly-n').textContent = 'El alcance y la frecuencia son de cada día; no se suman entre días.' + (enCurso ? ' *Día en curso.' : '');
+    const yd = porDia(Y.diario || []).slice().reverse();
+    el('yd-dly').innerHTML = yd.length ? `<tr><th>Fecha</th><th>Usuarios únicos</th><th>Impresiones</th><th>Views</th><th>VTR</th><th>Inversión</th><th>CPV</th><th>CPM</th></tr>` + yd.map((d) => `<tr><td>${fd(d)}</td><td class="num">${F.int(d.usuarios)}</td><td class="num">${F.int(d.impresiones)}</td><td class="num">${F.int(d.views)}</td><td class="num">${d.impresiones ? F.pct(d.views / d.impresiones) : '—'}</td><td class="num">${F.usd(d.costo)}</td><td class="num">${d.views ? '$' + (d.costo / d.views).toFixed(3) : '—'}</td><td class="num">${d.impresiones ? F.usd(d.costo / d.impresiones * 1000) : '—'}</td></tr>`).join('') : '<tr><td>Sin datos todavía.</td></tr>';
+    el('yd-dly-n').textContent = 'Los usuarios únicos son de cada día; no se suman entre días.' + (enCurso ? ' *Día en curso.' : '');
+  }
 
   // YouTube
   const vtr = YI ? YV / YI : 0;
