@@ -126,7 +126,9 @@ section { padding: 64px 0 0; scroll-margin-top: 10px; }
 .eco p { margin: 0; font-size: 12.5px; color: var(--muted); text-align: left; }
 
 /* KPI vs avance */
-.avz { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.avz { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); gap: 20px; }
+@media (max-width: 1100px) { .avz { grid-template-columns: 1fr !important; } }
+@media (max-width: 640px) { #r-meta, #r-yt { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #r-yt > :last-child { grid-column: 1 / -1; } }
 .plat { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .plat .lg { width: 38px; height: 25px; }
 .plat h3 { margin: 0; }
@@ -275,7 +277,6 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   .rol { grid-template-columns: 200px 1fr; } .rol .card:last-child { grid-column: 1 / -1; }
   .aud { grid-template-columns: 1fr 1fr; } .aud .plan { grid-column: 1 / -1; }
   .metas { grid-template-columns: 1fr; }
-  #r-meta { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 980px) {
   :root { --side: 0px; }
@@ -883,8 +884,8 @@ svg text { font-family: 'Montserrat', sans-serif; }
   const ytMsg = ['YouTube en aprobación', 'El gráfico se activará con los primeros datos. Meta del plan: 219,023 views y 2,000,000 impresiones.'];
   const redrawMeta = segm('seg-meta', 'n-meta', META_OPT, (o) => barras('c-meta', MD, o[0], o[1]));
   const redrawYt = segm('seg-yt', 'n-yt', YT_OPT, (o) => YD.length ? barras('c-yd', YD, o[0], o[1]) : vacio('c-yd', ytMsg));
-  const PF = (() => { const m = {}; MD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].mi += d.impresiones; m[d.fecha].mc += d.costo; });
-    YD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].yi += d.impresiones; m[d.fecha].yc += d.costo; });
+  const PF = (() => { const m = {}; MD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].mi += d.impresiones; m[d.fecha].mc += d.costo; m[d.fecha].ma = (m[d.fecha].ma || 0) + (d.alcance || 0); m[d.fecha].mint = (m[d.fecha].mint || 0) + (d.interacciones || 0); });
+    YD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].yi += d.impresiones; m[d.fecha].yc += d.costo; m[d.fecha].yu = (m[d.fecha].yu || 0) + (d.usuarios || 0); });
     return Object.values(m).sort((a, b) => a.fecha < b.fecha ? -1 : 1); })();
   const apilado = (id, D, km, ky, fmt) => {
     const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[km] + d[ky]), 1e-6) * 1.2;
@@ -895,8 +896,17 @@ svg text { font-family: 'Montserrat', sans-serif; }
       ${ev(n, W - P.l - P.r, 50) === 1 ? `<text x="${x(i)}" y="${y(t) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${fmt(t)}</text>` : ''}
       ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`; }).join('')}${hits(D, n, W, H, P, (d) => `<b>${dlab(d)}</b><div><span><i class="dm"></i>Meta</span>${fmt(d[km])}</div><div><span><i class="dy"></i>YouTube</span>${fmt(d[ky])}</div><div class="tt"><span>Total</span>${fmt(d[km] + d[ky])}</div>`)}</svg>`;
   };
-  const PF_OPT = [['imp', 'Impresiones', 'Impresiones por día en Meta y YouTube.' + nota], ['cost', 'Inversión', 'Inversión por día en Meta y YouTube (USD, sin comisión ni IVA).' + nota]];
-  const redrawPf = segm('seg-pf', 'n-pf', PF_OPT, (o) => o[0] === 'imp' ? apilado('c-pf', PF, 'mi', 'yi', K) : apilado('c-pf', PF, 'mc', 'yc', (v) => '$' + (v >= 100 ? Math.round(v) : v.toFixed(2))));
+  // Barras lado a lado (alcance y usuarios únicos no se suman entre plataformas)
+  const lado = (id, D, km, ky, lm, ly) => {
+    const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => Math.max(d[km] || 0, d[ky] || 0)), 1) * 1.2;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(46, (W - P.l - P.r) / n * .32), lb = ev(n, W - P.l - P.r, 90) === 1;
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lm} y ${ly} por día"><defs><linearGradient id="gy2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#c4302b"/></linearGradient></defs>${GR}${grid(W, P, y, mx, K)}
+      ${D.map((d, i) => { const a = d[km] || 0, b = d[ky] || 0; return `<rect x="${x(i) - bw - 3}" y="${y(a)}" width="${bw}" height="${y(0) - y(a)}" rx="5" fill="url(#gg)"></rect><rect x="${x(i) + 3}" y="${y(b)}" width="${bw}" height="${y(0) - y(b)}" rx="5" fill="url(#gy2)"></rect>
+      ${lb ? `<text x="${x(i) - bw / 2 - 3}" y="${y(a) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${a ? K(a) : ''}</text><text x="${x(i) + bw / 2 + 3}" y="${y(b) - 8}" text-anchor="middle" fill="#ffb3a8" font-size="12" font-weight="700">${b ? K(b) : ''}</text>` : ''}
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`; }).join('')}${hits(D, n, W, H, P, (d) => `<b>${dlab(d)}</b><div><span><i class="dm"></i>${lm}</span>${F.int(d[km] || 0)}</div><div><span><i class="dy"></i>${ly}</span>${F.int(d[ky] || 0)}</div>`)}</svg>`;
+  };
+  const PF_OPT = [['alc', 'Alcance y usuarios', 'Alcance de Meta y usuarios únicos de YouTube por día; no se suman entre plataformas.' + nota], ['imp', 'Impresiones', 'Impresiones por día en Meta y YouTube.' + nota], ['cost', 'Inversión', 'Inversión por día en Meta y YouTube (USD, sin comisión ni IVA).' + nota], ['int', 'Interacciones Meta', 'Interacciones por día en Meta.' + nota]];
+  const redrawPf = segm('seg-pf', 'n-pf', PF_OPT, (o) => { const ky = el('c-pf').previousElementSibling; if (ky && ky.children[1]) ky.children[1].style.display = o[0] === 'int' ? 'none' : ''; return o[0] === 'alc' ? lado('c-pf', PF, 'ma', 'yu', 'Alcance Meta', 'Usuarios únicos YouTube') : o[0] === 'int' ? barras('c-pf', MD, 'interacciones', 'Interacciones') : o[0] === 'imp' ? apilado('c-pf', PF, 'mi', 'yi', K) : apilado('c-pf', PF, 'mc', 'yc', (v) => '$' + (v >= 100 ? Math.round(v) : v.toFixed(2))); });
   const drawCharts = () => {
     redrawMeta(); redrawYt(); redrawPf();
     pares('c-ai', MD, 'impresiones', 'alcance', 'Impresiones', 'Alcance', (d) => 'Frec. ' + (d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'));
