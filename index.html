@@ -360,7 +360,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 .seg { display: flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--line); background: rgba(0, 0, 0, .3); flex-wrap: wrap; }
 .seg button { font: 700 12px 'Montserrat', sans-serif; color: var(--muted); background: none; border: 0; padding: 6px 12px; border-radius: 99px; cursor: pointer; transition: .25s; }
 .seg button.on { background: var(--grad); color: #1a1408; }
-.cv { flex: 1; display: flex; align-items: flex-end; min-height: 230px; }
+.cv { flex: 1; display: flex; align-items: stretch; min-height: 230px; }
 .cv svg { width: 100%; height: auto; display: block; }
 .cv text { font-family: 'Montserrat', sans-serif; }
 .cv .empty { width: 100%; min-height: 230px; display: grid; place-items: center; text-align: center; border: 1px dashed rgba(242, 191, 75, .35); border-radius: 16px; color: var(--muted); font-size: 14px; padding: 18px; }
@@ -370,6 +370,37 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 .charts3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 1200px) { .charts3 { grid-template-columns: 1fr 1fr; } .charts3 > :last-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .charts3, .charts2 { grid-template-columns: 1fr; } .charts3 > :last-child { grid-column: auto; } }
+
+/* Indicadores de Meta: mosaico */
+.metas .mets { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: 1; align-content: stretch; }
+.mx-hero { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; padding: 18px 22px; border-radius: 18px; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 12% 50%, rgba(242, 191, 75, .22), transparent 55%), linear-gradient(135deg, rgba(60, 44, 14, .9), rgba(16, 14, 11, .95)); border: 1px solid rgba(242, 191, 75, .55); box-shadow: inset 0 1px 0 rgba(255, 230, 160, .2); }
+.mx-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 240, 200, .14) 45%, transparent 60%); transform: translateX(-100%); animation: mxsh 5s ease-in-out infinite; pointer-events: none; }
+@keyframes mxsh { 0%, 40% { transform: translateX(-100%); } 80%, 100% { transform: translateX(100%); } }
+.mx-ring { position: relative; width: 128px; flex: none; }
+.mx-ring svg { width: 100%; display: block; }
+.mx-ring circle.v { transition: stroke-dashoffset 1.8s cubic-bezier(.2, .8, .2, 1); }
+.mx-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.mx-c .mi { width: 22px; height: 22px; margin: 0 auto 2px; }
+.mx-c b { font-size: 18px; font-weight: 900; color: var(--gold2); line-height: 1.1; }
+.mx-c span { font-size: 10px; color: var(--muted); }
+.mx-ht small, .mx-t small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mx-ht b { display: block; font-size: clamp(34px, 3.2vw, 46px); font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #fff6d8, #f2bf4b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mx-ht > span { font-size: 12px; color: var(--dim); }
+.mx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mx-chips em { font-style: normal; font-size: 12px; color: var(--muted); border: 1px solid rgba(242, 191, 75, .4); border-radius: 99px; padding: 4px 12px; background: rgba(0, 0, 0, .3); }
+.mx-chips strong { color: var(--gold2); }
+.mx-t { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(242, 191, 75, .28); background: linear-gradient(160deg, rgba(255, 255, 255, .04), rgba(0, 0, 0, .3)); transition: transform .3s, border-color .3s, box-shadow .3s; }
+.mx-t:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 10px 24px rgba(0, 0, 0, .4), 0 0 18px rgba(242, 191, 75, .18); }
+.mx-t > div { flex: 1; min-width: 0; }
+.mx-t b { display: block; font-size: 22px; font-weight: 800; color: var(--gold2); margin: 2px 0 1px; }
+.mx-t span { display: block; font-size: 11px; color: var(--dim); }
+.mx-t .bar { margin-top: 8px; height: 6px; }
+.mi { width: 38px; height: 38px; flex: none; padding: 8px; border-radius: 12px; fill: none; stroke: var(--gold2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; background: rgba(242, 191, 75, .12); border: 1px solid rgba(242, 191, 75, .35); box-sizing: border-box; }
+.mx-c .mi { padding: 0; background: none; border: 0; }
+.mx-badge { display: inline-block; font-style: normal; font-weight: 800; font-size: 10px; color: #1a1408; background: var(--grad); border-radius: 99px; padding: 2px 8px; }
+.mets .mx-t:nth-child(even):last-child { grid-column: 1 / -1; }
+@media (max-width: 560px) { .metas .mets { grid-template-columns: 1fr; } .mx-hero { flex-direction: column; text-align: center; } .mx-chips { justify-content: center; } }
 </style>
 </head>
 <body>
@@ -519,7 +550,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 <footer class="wrap"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#b8821f" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#b8821f" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#b8821f"/></svg><p><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Uso interno; no distribuir sin autorización.</p></div></footer>
 </div>
 
-<script src="datos.js?v=202612151500"></script>
+<script src="datos.js?v=202612151600"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -608,7 +639,30 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     M.thruplays >= 100 && ['ThruPlays', F.int(M.thruplays), 'reproducciones completas'],
     M.clics >= 100 && ['Clics', F.int(M.clics), 'en el enlace'],
   ].filter(Boolean);
-  el('mets').innerHTML = mets.map(([k, v, s]) => `<div class="met"><small>${k}</small><b class="num">${v}</b><span>${s}</span></div>`).join('');
+  const IC = {
+    users: '<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.3a3 3 0 0 0-2.3-2.9M15.5 4.3a3.5 3.5 0 0 1 0 6.4"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.2 0 3 6 1.4 6 4.3 0 1.3-1.3 2.3-3.1 2.3-1.4 0-2.6-.6-3.1-1.6M12 6v1.8M12 16.6v1.6"/>',
+    heart: '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.6-2.8z"/>',
+    click: '<path d="M9 9l11 4-4.5 1.5L14 19z"/><path d="M5 3v3M3 5h3M8 4.5l-1 1"/>'
+  };
+  const ico = (k) => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+  const pA = Math.min(1, M.alcance / PLAN.meta.alcance), RR = 52, CC = 2 * Math.PI * RR;
+  const hero = `<div class="mx-hero"><div class="mx-ring"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${RR}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="v" cx="65" cy="65" r="${RR}" fill="none" stroke="url(#gmx)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CC}" stroke-dashoffset="${CC}" data-o="${CC * (1 - Math.max(pA, .015))}" transform="rotate(-90 65 65)"/><defs><linearGradient id="gmx" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9a032"/></linearGradient></defs></svg><div class="mx-c">${ico('users')}<b>${F.pct(pA)}</b><span>de la meta</span></div></div>
+    <div class="mx-ht"><small>Alcance</small><b class="num" data-n="${M.alcance}">${F.int(M.alcance)}</b><span>usuarios · meta ${F.int(PLAN.meta.alcance)}</span>
+    <div class="mx-chips"><em>Frecuencia <strong>${M.frecuencia.toFixed(2)}</strong></em><em>CPM <strong>${F.usd(M.cpm)}</strong></em></div></div></div>`;
+  const ahorro = 1 - M.cpm / PLAN.meta.cpm;
+  const tiles = [
+    ['eye', 'Impresiones', M.impresiones, 'int', `${F.pct(M.impresiones / PLAN.meta.impresiones)} de ${F.int(PLAN.meta.impresiones)}`, M.impresiones / PLAN.meta.impresiones],
+    ['coin', 'Inversión', M.costo, 'usd', `${F.pct(M.costo / PLAN.meta.budget)} de ${F.usd0(PLAN.meta.budget)}`, M.costo / PLAN.meta.budget],
+    ['tag', 'CPM', M.cpm, 'usd', ahorro > 0 ? `<i class="mx-badge">${F.pct(ahorro)} bajo el plan</i>` : `plan ${F.usd(PLAN.meta.cpm)}`, Math.min(1, M.cpm / PLAN.meta.cpm)],
+    M.interacciones >= 100 && ['heart', 'Interacciones', M.interacciones, 'int', `tasa de interacción ${F.pct(er)}`, Math.min(1, er / .1)],
+    M.reproducciones >= 100 && ['play', 'Reproducciones', M.reproducciones, 'int', `${F.pct(M.reproducciones / M.impresiones)} de las impresiones`, M.reproducciones / M.impresiones],
+    M.clics >= 100 && ['click', 'Clics', M.clics, 'int', 'en el enlace', 0],
+  ].filter(Boolean);
+  el('mets').innerHTML = hero + tiles.map(([ic, k, v, f, sub, pr]) => `<div class="mx-t">${ico(ic)}<div><small>${k}</small><b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b><span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`).join('');
 
   // ---------- Gráficos por día ----------
   const K = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + ' M' : n >= 1000 ? Math.round(n / 1000) + 'K' : n >= 10 ? Math.round(n) : n === 0 ? 0 : n.toFixed(1);
@@ -617,7 +671,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
   const YD = porDia((B.youtube && B.youtube.diario) || []).map((d) => ({ ...d, cpv: d.views ? d.costo / d.views : 0 }));
   const dlab = (d) => F.fecha(d.fecha) + (d.fecha === B.actualizado && enCurso ? '*' : '');
   const GR = '<defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08f"/><stop offset="1" stop-color="#b8821f"/></linearGradient><linearGradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#d9c79a"/></linearGradient></defs>';
-  const frame = (id) => { const c = el(id), W = Math.max(300, c.clientWidth || 600), H = 250; return { c, W, H, P: { l: 50, r: 50, t: 26, b: 34 } }; };
+  const frame = (id) => { const c = el(id), W = Math.max(300, c.clientWidth || 600), H = Math.max(250, Math.min(520, (c.clientHeight || 250) - 4)); return { c, W, H, P: { l: 50, r: 50, t: 26, b: 34 } }; };
   const grid = (W, P, y, mx, fmt, side) => [0, .25, .5, .75, 1].map((t) => `${side ? '' : `<line x1="${P.l}" x2="${W - P.r}" y1="${y(mx * t)}" y2="${y(mx * t)}" stroke="rgba(255,255,255,.08)"/>`}<text x="${side ? W - P.r + 8 : P.l - 8}" y="${y(mx * t) + 4}" text-anchor="${side ? 'start' : 'end'}" fill="${side ? '#f6efe1' : '#948a75'}" font-size="11">${fmt(mx * t)}</text>`).join('');
   const vacio = (id, msg) => { el(id).innerHTML = `<div class="empty"><div><b>${msg[0]}</b>${msg[1]}</div></div>`; };
   const ev = (n, pw, min) => Math.max(1, Math.ceil(n * min / pw));
