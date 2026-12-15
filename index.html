@@ -405,6 +405,43 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 #yt-status .tbl th, #yt-status .tbl td { padding: 10px 8px; font-size: 12.5px; }
 #yt-status .tbl th:first-child, #yt-status .tbl td:first-child { width: 34%; }
 #yt-status .tbl small { display: block; font-size: 10.5px; line-height: 1.35; white-space: normal; }
+.pf-t { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold2); margin: 0 0 14px; }
+.pf-t .lg { height: 18px; width: auto; }
+.ytc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ytv { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.ytv .th { position: relative; aspect-ratio: 16 / 9; background: #000 center / cover no-repeat; cursor: pointer; border-bottom: 1px solid var(--line); }
+.ytv .th::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .55)); }
+.ytv .th i { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: rgba(196, 48, 43, .92); z-index: 1; transition: transform .25s; box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
+.ytv .th i::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.ytv .th:hover i { transform: scale(1.1); }
+.ytv .th em { position: absolute; left: 14px; bottom: 12px; z-index: 1; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #1a1408; background: var(--grad); border-radius: 99px; padding: 4px 10px; }
+.ytv iframe { width: 100%; height: 100%; border: 0; position: absolute; inset: 0; z-index: 2; }
+.ytv .bd { padding: 18px 20px 20px; }
+.ytv .bd h4 { margin: 0 0 4px; font-size: 16px; color: var(--ink, #fff); }
+.ytv dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 0; }
+.ytv dl div { border: 1px solid rgba(242, 191, 75, .3); border-radius: 12px; padding: 10px 12px; background: rgba(0, 0, 0, .25); min-width: 0; }
+.ytv dt { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ytv dd { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: var(--gold2); }
+.ytv .sh { margin-top: 14px; font-size: 12px; color: var(--muted); }
+.ytv .sh .bar { margin-top: 6px; }
+.aud-h { margin: -4px 0 16px; }
+.gdon { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
+.gdon svg { width: 100%; display: block; }
+.gdon ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gdon li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.gdon li i { width: 12px; height: 12px; border-radius: 4px; }
+.gdon li b { color: var(--gold2); font-weight: 800; }
+.keys { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.keys span { display: flex; align-items: center; gap: 6px; }
+.keys i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+@media (max-width: 980px) { .ytc { grid-template-columns: 1fr; } .ytv dl { grid-template-columns: repeat(2, 1fr); } }
+#soi .tbl { table-layout: fixed; width: 100%; min-width: 0; }
+#soi .tbl th, #soi .tbl td { padding-left: 8px; padding-right: 8px; font-size: 12.5px; }
+#soi .tbl th:first-child, #soi .tbl td:first-child { width: 30%; }
+.donut { grid-template-columns: 190px 1fr; gap: 16px; } .donut svg { max-width: 190px; }
+#soi .m .lg { display: none; } #soi .tbl th { font-size: 10px; letter-spacing: 0; padding-left: 6px; padding-right: 6px; } #soi .tbl th:nth-child(3), #soi .tbl td:nth-child(3) { width: 15%; }
+@media (max-width: 980px) { .donut { grid-template-columns: 1fr; } }
+#soi .tbl small { display: block; font-size: 10.5px; white-space: normal; }
 </style>
 </head>
 <body>
@@ -491,6 +528,8 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       <div class="card scroll"><h3>Distribución semanal</h3><table class="tbl" id="tbl-sem" style="margin-top:12px"></table>
         <p class="note">*Presupuesto no incluye comisión ni IVA.</p></div>
     </div>
+    <div class="card chart" style="margin-top:20px"><div class="ch-h"><h3>Entrega diaria por plataforma</h3><div class="seg" id="seg-pf"></div></div>
+      <p class="note" id="n-pf" style="margin:0 0 6px"></p><div class="keys"><span><i style="background:linear-gradient(#ffe08f,#b8821f)"></i>Meta</span><span><i style="background:linear-gradient(#ff7a6b,#c4302b)"></i>YouTube</span></div><div class="cv" id="c-pf"></div></div>
   </section>
 
   <section id="meta" class="reveal">
@@ -507,23 +546,27 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
   </section>
 
   <section id="creativo" class="reveal">
-    <h2 class="h2">Creativo <span>en pauta</span></h2>
+    <h2 class="h2">Creativos <span>en pauta</span></h2>
     <div class="rule"></div>
+    <h3 class="pf-t"><img class="lg" src="img/logo_meta.png" alt="">Meta · Facebook e Instagram</h3>
     <div class="card cre" id="cre"></div>
+    <h3 class="pf-t" style="margin-top:28px"><svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg>YouTube · Placements Google</h3>
+    <div class="ytc" id="cre-yt"></div>
   </section>
 
   <section id="audiencia" class="reveal">
     <h2 class="h2">Audiencias <span>objetivo</span></h2>
     <div class="rule"></div>
+    <div class="ch-h aud-h"><p class="note" id="n-aud" style="margin:0"></p><div class="seg" id="seg-aud"></div></div>
     <div class="aud">
       <div class="card plan"><div class="items">
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/></svg></div><div><h4>Premium beer | Gastronomía</h4><p>Foodie, café, gastronomía, cerveza artesanal, cerveza premium, mixología, steakhouse.</p></div></div>
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-3 3 3 0 0 1 4 3"/></svg></div><div><h4>Marcas internacionales</h4><p>Budweiser, Corona, Heineken, Guinness, Stella Artois, Brahma, Michelob Ultra, Modelo Especial, Blue Moon.</p></div></div>
         <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 7v13M15 7v13"/></svg></div><div><h4>Lifestyle</h4><p>Lifestyle, roadtrips, viajeros frecuentes.</p></div></div>
       </div><div class="glow fx"><img src="img/botella.webp" alt="Botella de Cerveza Boreal"><i class="bub"></i></div></div>
-      <div class="card"><h3>Género</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="a-gen"></div>
-        <h3 style="margin-top:22px">Edad</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="a-edad"></div></div>
-      <div class="card"><h3>Departamento</h3><p class="note" style="margin:0 0 12px">Alcance en Meta · principales 10</p><div class="rows" id="a-reg"></div></div>
+      <div class="card"><h3>Género</h3><p class="note a-m" style="margin:0 0 12px">Alcance en Meta</p><div class="gdon" id="a-gen"></div>
+        <h3 style="margin-top:22px">Edad</h3><p class="note a-m" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="a-edad"></div></div>
+      <div class="card"><h3>Departamento</h3><p class="note" id="a-rn" style="margin:0 0 12px">Alcance en Meta · principales 10</p><div class="rows" id="a-reg"></div></div>
     </div>
   </section>
 
@@ -542,10 +585,13 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       <div class="card"><h3>Estado de la pauta</h3><div id="yt-status"></div></div>
       <div class="img glow fx"><img src="img/lata.webp" alt="Lata de Cerveza Boreal"><i class="bub"></i></div>
     </div>
-    <div class="g3 charts3">
+    <div class="metas" style="margin-top:20px">
+      <div class="card"><h3>Indicadores</h3><div class="mets" id="mets-yt" style="margin-top:12px"></div></div>
+      <div class="card chart"><div class="ch-h"><h3>Resultados por día</h3><div class="seg" id="seg-yt"></div></div><p class="note" id="n-yt" style="margin:0 0 10px"></p><div class="cv" id="c-yd"></div></div>
+    </div>
+    <div class="g2 charts2">
       <div class="card chart"><h3>Views vs costo</h3><p class="note" style="margin:0 0 10px">Barras: views del día; línea: costo por view (eje derecho).</p><div class="cv" id="c-yvc"></div></div>
       <div class="card chart"><h3>Views vs impresiones</h3><p class="note" style="margin:0 0 10px">Barra dorada: impresiones del día; barra clara: views. La relación entre ambas es el VTR.</p><div class="cv" id="c-yvi"></div></div>
-      <div class="card chart"><div class="ch-h"><h3>Resultados por día</h3><div class="seg" id="seg-yt"></div></div><p class="note" id="n-yt" style="margin:0 0 10px"></p><div class="cv" id="c-yd"></div></div>
     </div>
   </section>
 </main>
@@ -554,7 +600,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 <footer class="wrap"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#b8821f" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#b8821f" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#b8821f"/></svg><p><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Uso interno; no distribuir sin autorización.</p></div></footer>
 </div>
 
-<script src="datos.js?v=202612151700"></script>
+<script src="datos.js?v=202612151800"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -670,6 +716,22 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     M.reproducciones >= 100 && ['play', 'Reproducciones', M.reproducciones, 'int', `${F.pct(M.reproducciones / M.impresiones)} de las impresiones`, M.reproducciones / M.impresiones],
     M.clics >= 100 && ['click', 'Clics', M.clics, 'int', 'en el enlace', 0],
   ].filter(Boolean);
+  const tileHTML = ([ic, k, v, f, sub, pr]) => `<div class="mx-t">${ico(ic)}<div><small>${k}</small>${f === 'pct' ? `<b>${F.pct(v)}</b>` : `<b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b>`}<span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`;
+  if (ytOn) {
+    const pV = Math.min(1, YV / PLAN.yt.views), vtrY = YI ? YV / YI : 0, ahY = 1 - Y.cpm / PLAN.yt.cpm;
+    const heroY = `<div class="mx-hero"><div class="mx-ring"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${RR}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="v" cx="65" cy="65" r="${RR}" fill="none" stroke="url(#gmy)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CC}" stroke-dashoffset="${CC}" data-o="${CC * (1 - Math.max(pV, .015))}" transform="rotate(-90 65 65)"/><defs><linearGradient id="gmy" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9a032"/></linearGradient></defs></svg><div class="mx-c">${ico('play')}<b>${F.pct(YV / PLAN.yt.views)}</b><span>de la meta de views</span></div></div>
+    <div class="mx-ht"><small>Usuarios únicos</small><b class="num" data-n="${Y.usuarios}">${F.int(Y.usuarios)}</b><span>usuarios alcanzados en YouTube</span>
+    <div class="mx-chips"><em>Frecuencia <strong>${Y.frecuencia.toFixed(2)}</strong></em><em>CPM <strong>${F.usd(Y.cpm)}</strong></em></div></div></div>`;
+    const tY = [
+      ['play', 'Views', YV, 'int', `${F.pct(YV / PLAN.yt.views)} de ${F.int(PLAN.yt.views)}`, YV / PLAN.yt.views],
+      ['eye', 'Impresiones', YI, 'int', `${F.pct(YI / PLAN.yt.impresiones)} de ${F.int(PLAN.yt.impresiones)}`, YI / PLAN.yt.impresiones],
+      ['coin', 'Inversión', YC, 'usd', `${F.pct(YC / PLAN.yt.budget)} de ${F.usd0(PLAN.yt.budget)}`, YC / PLAN.yt.budget],
+      ['tag', 'CPM', Y.cpm, 'usd', ahY > 0 ? `<i class="mx-badge">${F.pct(ahY)} bajo el plan</i>` : `plan ${F.usd(PLAN.yt.cpm)}`, Math.min(1, Y.cpm / PLAN.yt.cpm)],
+      ['heart', 'VTR', vtrY, 'pct', `views sobre impresiones · CPV $${(YV ? YC / YV : 0).toFixed(3)}`, Math.min(1, vtrY / .3)],
+      Y.clics >= 100 && ['click', 'Clics', Y.clics, 'int', 'hacia el sitio', 0],
+    ].filter(Boolean);
+    el('mets-yt').innerHTML = heroY + tY.map(tileHTML).join('');
+  }
   el('mets').innerHTML = hero + tiles.map(([ic, k, v, f, sub, pr]) => `<div class="mx-t">${ico(ic)}<div><small>${k}</small><b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b><span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`).join('');
 
   // ---------- Gráficos por día ----------
@@ -724,8 +786,22 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
   const ytMsg = ['YouTube en aprobación', 'El gráfico se activará con los primeros datos. Meta del plan: 219,023 views y 2,000,000 impresiones.'];
   const redrawMeta = segm('seg-meta', 'n-meta', META_OPT, (o) => barras('c-meta', MD, o[0], o[1]));
   const redrawYt = segm('seg-yt', 'n-yt', YT_OPT, (o) => YD.length ? barras('c-yd', YD, o[0], o[1]) : vacio('c-yd', ytMsg));
+  const PF = (() => { const m = {}; MD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].mi += d.impresiones; m[d.fecha].mc += d.costo; });
+    YD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].yi += d.impresiones; m[d.fecha].yc += d.costo; });
+    return Object.values(m).sort((a, b) => a.fecha < b.fecha ? -1 : 1); })();
+  const apilado = (id, D, km, ky, fmt) => {
+    const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[km] + d[ky]), 1e-6) * 1.2;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(64, (W - P.l - P.r) / n * .6);
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entrega por plataforma"><defs><linearGradient id="gy" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#c4302b"/></linearGradient></defs>${GR}${grid(W, P, y, mx, fmt)}
+      ${D.map((d, i) => { const t = d[km] + d[ky]; return `<rect x="${x(i) - bw / 2}" y="${y(d[km])}" width="${bw}" height="${y(0) - y(d[km])}" rx="5" fill="url(#gg)"><title>${dlab(d)} · Meta: ${fmt(d[km])}</title></rect>
+      ${d[ky] ? `<rect x="${x(i) - bw / 2}" y="${y(t)}" width="${bw}" height="${y(d[km]) - y(t)}" rx="5" fill="url(#gy)"><title>${dlab(d)} · YouTube: ${fmt(d[ky])}</title></rect>` : ''}
+      ${ev(n, W - P.l - P.r, 50) === 1 ? `<text x="${x(i)}" y="${y(t) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${fmt(t)}</text>` : ''}
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`; }).join('')}</svg>`;
+  };
+  const PF_OPT = [['imp', 'Impresiones', 'Impresiones por día en Meta y YouTube.' + nota], ['cost', 'Inversión', 'Inversión por día en Meta y YouTube (USD, sin comisión ni IVA).' + nota]];
+  const redrawPf = segm('seg-pf', 'n-pf', PF_OPT, (o) => o[0] === 'imp' ? apilado('c-pf', PF, 'mi', 'yi', K) : apilado('c-pf', PF, 'mc', 'yc', (v) => '$' + (v >= 100 ? Math.round(v) : v.toFixed(2))));
   const drawCharts = () => {
-    redrawMeta(); redrawYt();
+    redrawMeta(); redrawYt(); redrawPf();
     pares('c-ai', MD, 'impresiones', 'alcance', 'Impresiones', 'Alcance', (d) => 'Frec. ' + (d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'));
     barLinea('c-icpm', MD, 'interacciones', 'cpm', 'Interacciones', 'CPM', (v) => '$' + v.toFixed(2));
     if (YD.length) { barLinea('c-yvc', YD, 'views', 'cpv', 'Views', 'Costo por view', (v) => '$' + v.toFixed(3)); pares('c-yvi', YD, 'impresiones', 'views', 'Impresiones', 'Views', (d) => 'VTR ' + (d.impresiones ? F.pct(d.views / d.impresiones) : '—')); }
@@ -737,20 +813,45 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
   const c = B.creativos[0];
   el('cre').innerHTML = `<div class="phone"><video src="video/spot_15s.mp4" poster="img/spot_poster.jpg" controls playsinline muted loop preload="metadata"></video></div>
     <div class="cre-txt"><h3>Spot 15 s · Historias y Reels</h3><p class="lead" style="margin:6px 0 0">Video vertical 9:16 con momentos de celebración y consumo de Boreal, pautado con objetivo de alcance en Facebook e Instagram.</p>
-    ${c ? `<dl><div><dt>Alcance</dt><dd class="num">${F.int(c.alcance)}</dd></div><div><dt>Impresiones</dt><dd class="num">${F.int(c.impresiones)}</dd></div>
+    ${c ? `<dl><div><dt>Alcance</dt><dd class="num">${F.int(B.creativos.length === 1 ? M.alcance : c.alcance)}</dd></div><div><dt>Impresiones</dt><dd class="num">${F.int(c.impresiones)}</dd></div>
       ${c.interacciones >= 100 ? `<div><dt>Interacciones</dt><dd class="num">${F.int(c.interacciones)}</dd></div>` : ''}<div><dt>Fechas</dt><dd>${F.fecha(c.desde)}${c.hasta !== c.desde ? ' – ' + F.fecha(c.hasta) : ''}</dd></div>
       <div><dt>Reproducciones</dt><dd class="num">${F.int(M.reproducciones)}</dd></div><div><dt>Tasa de interacción</dt><dd class="num">${F.pct(c.impresiones ? c.interacciones / c.impresiones : 0)}</dd></div></dl>
       <p class="note">Anuncio: ${c.anuncio}</p>` : ''}</div><div class="foam"></div>`;
 
+  // Creativos de YouTube
+  { const V = (Y.videos || []).slice().sort((a, b) => b.views - a.views), tv = V.reduce((t, v) => t + v.views, 0) || 1;
+    el('cre-yt').innerHTML = V.length ? V.map((v, i) => `<div class="card ytv"><div class="th" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" role="button" tabindex="0" aria-label="Reproducir video ${i + 1}"><i></i><em>Video ${i + 1}</em></div>
+      <div class="bd"><h4>Spot Heavy Up · Video ${i + 1}</h4><p class="note" style="margin:0">${F.fecha(v.desde)}${v.hasta !== v.desde ? ' – ' + F.fecha(v.hasta) : ''} · <a href="${v.url}" target="_blank" rel="noopener" style="color:var(--gold2)">Ver en YouTube</a></p>
+      <dl><div><dt>Views</dt><dd class="num">${F.int(v.views)}</dd></div><div><dt>Impresiones</dt><dd class="num">${F.int(v.impresiones)}</dd></div><div><dt>VTR</dt><dd class="num">${F.pct(v.impresiones ? v.views / v.impresiones : 0)}</dd></div>
+      <div><dt>Inversión</dt><dd class="num">${F.usd(v.costo)}</dd></div><div><dt>CPV</dt><dd class="num">$${(v.views ? v.costo / v.views : 0).toFixed(3)}</dd></div><div><dt>CPM</dt><dd class="num">${F.usd(v.impresiones ? v.costo / v.impresiones * 1000 : 0)}</dd></div></dl>
+      <div class="sh">Participación en las views de YouTube: <b style="color:var(--gold2)">${F.pct(v.views / tv)}</b>${bar(v.views / tv)}</div></div></div>`).join('')
+      : `<div class="card"><div class="empty"><div><b>YouTube en aprobación</b>Los videos aparecerán aquí con sus resultados en cuanto inicie la pauta.</div></div></div>`;
+    el('cre-yt').addEventListener('click', (e) => { const t = e.target.closest('.th'); if (!t || t.querySelector('iframe')) return;
+      t.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0" title="Video de YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`); });
+  }
+
   // Audiencia
-  const lab = { male: 'Hombres', female: 'Mujeres', unknown: 'Desconocido' };
-  const rows = (arr, id, n, map, keep) => {
-    const a = keep ? arr.slice() : arr.slice().sort((p, q) => q.alcance - p.alcance).slice(0, n), t = arr.reduce((s, v) => s + v.alcance, 0) || 1, m = Math.max(...a.map((v) => v.alcance), 1);
-    el(id).innerHTML = a.map((v) => `<div class="row"><span title="${v.nombre}">${map ? map(v.nombre) : v.nombre}</span>${bar(v.alcance / m)}<b class="num">${F.pct(v.alcance / t)}</b></div>`).join('');
+  const lab = { male: 'Hombres', female: 'Mujeres', unknown: 'Desconocido', MALE: 'Hombres', FEMALE: 'Mujeres', UNDETERMINED: 'Desconocido' };
+  const REG = { 'North Caribbean Coast Autonomous Region': 'Caribe Norte', 'South Caribbean Coast Autonomous Region': 'Caribe Sur', 'Región Autónoma del Atlántico Norte': 'Caribe Norte', 'Región Autónoma del Atlántico Sur': 'Caribe Sur', Leon: 'León', Esteli: 'Estelí', 'Rio San Juan': 'Río San Juan', Unknown: 'Desconocido' };
+  const regN = (s2) => REG[s2] || REG[s2.replace(' Department', '')] || s2.replace(' Department', '');
+  const edN = (s2) => s2 === 'UNDETERMINED' || s2 === 'Unknown' ? 'Desconocido' : s2.replace('_UP', '+').replace('_', '-');
+  const rows = (arr, id, n, map, keep, k) => {
+    const a2 = keep ? arr.slice() : arr.slice().sort((p, q) => q[k] - p[k]).slice(0, n), t = arr.reduce((s3, v) => s3 + v[k], 0) || 1, m = Math.max(...a2.map((v) => v[k]), 1);
+    el(id).innerHTML = a2.map((v) => `<div class="row"><span title="${v.nombre}">${map ? map(v.nombre) : v.nombre}</span>${bar(v[k] / m)}<b class="num">${F.pct(v[k] / t)}</b></div>`).join('');
   };
-  rows(B.audiencia.genero, 'a-gen', 3, (s) => lab[s] || s);
-  rows(B.audiencia.edad.slice().sort((p, q) => p.nombre.localeCompare(q.nombre)), 'a-edad', 9, null, true);
-  rows(B.audiencia.region, 'a-reg', 10, (s) => s.replace(' Department', '').replace('Región Autónoma del Atlántico', 'Costa Caribe'));
+  const donaG = (arr, k) => { const C = { Hombres: '#f2bf4b', Mujeres: '#fff3c4', Desconocido: '#6b604a' }, t = arr.reduce((s3, v) => s3 + v[k], 0) || 1; let a0 = 0;
+    const segs = arr.map((v) => { const nm = lab[v.nombre] || v.nombre, f = v[k] / t, a1 = a0 + f * Math.PI * 2, big = f > .5 ? 1 : 0, P2 = (a) => [60 + 46 * Math.sin(a), 60 - 46 * Math.cos(a)], [x0, y0] = P2(a0), [x1, y1] = P2(Math.min(a1, a0 + Math.PI * 2 - .001)); a0 = a1;
+      return { nm, f, d: `M${x0} ${y0}A46 46 0 ${big} 1 ${x1} ${y1}`, c: C[nm] || '#b8821f' }; });
+    return `<svg viewBox="0 0 120 120" role="img" aria-label="Género">${segs.filter((x) => x.f > 0).map((x) => `<path d="${x.d}" fill="none" stroke="${x.c}" stroke-width="18"/>`).join('')}<text x="60" y="65" text-anchor="middle" fill="#ffd979" font-size="15" font-weight="800" font-family="Montserrat">${F.pct(segs.sort((p, q) => q.f - p.f)[0].f)}</text></svg>
+      <ul>${segs.map((x) => `<li><i style="background:${x.c}"></i>${x.nm}<b>${F.pct(x.f)}</b></li>`).join('')}</ul>`; };
+  const AU = { meta: [B.audiencia, 'alcance', 'Alcance en Meta', 'Meta se mide por alcance (usuarios).'], yt: [Y.audiencia || { genero: [], edad: [], region: [] }, 'impresiones', 'Impresiones en YouTube', 'YouTube se mide por impresiones.'] };
+  const drawAud = (o) => { const [A, k, txt] = AU[o[0]];
+    if (!A.genero.length) { el('a-gen').innerHTML = el('a-edad').innerHTML = el('a-reg').innerHTML = '<p class="note">Sin datos todavía.</p>'; return; }
+    document.querySelectorAll('.a-m').forEach((x) => { x.textContent = txt; }); el('a-rn').textContent = txt + ' · principales 10';
+    el('a-gen').innerHTML = donaG(A.genero, k);
+    rows(A.edad.slice().sort((p, q) => edN(p.nombre).localeCompare(edN(q.nombre))), 'a-edad', 9, edN, true, k);
+    rows(A.region.filter((v) => !/^Unknown$/.test(v.nombre)), 'a-reg', 10, regN, false, k); requestAnimationFrame(() => { if (el('audiencia').classList.contains('in')) fire(el('audiencia')); }); };
+  segm('seg-aud', 'n-aud', [['meta', 'Meta', AU.meta[3]], ['yt', 'YouTube', AU.yt[3]]].slice(0, ytOn ? 2 : 1), drawAud)();
 
   // YouTube
   const vtr = YI ? YV / YI : 0;

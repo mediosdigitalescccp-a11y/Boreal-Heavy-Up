@@ -65,7 +65,8 @@ vids = collections.OrderedDict()
 for r in gr:
     if not g(r, 16) or not g(r, 18): continue
     v = vids.setdefault(g(r, 18), {'id': g(r, 18), 'url': g(r, 17), 'views': 0, 'impresiones': 0})
-    v['views'] += num(g(r, 19)); v['impresiones'] += num(g(r, 21))
+    v['views'] += num(g(r, 19)); v['impresiones'] += num(g(r, 21)); v['costo'] = round(v.get('costo', 0) + num(g(r, 19)) * num(g(r, 20)), 2)
+    v['desde'] = min(v.get('desde', g(r, 16)), g(r, 16)); v['hasta'] = max(v.get('hasta', g(r, 16)), g(r, 16))
 def ybloque(cn, ci, cv):
     out = collections.OrderedDict()
     for r in gr:
