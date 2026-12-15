@@ -298,11 +298,32 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   .cre dl { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .fx::after, .fx .bub { display: none; } .reveal { opacity: 1; transform: none; } * { transition: none !important; animation: none !important; } }
+
+/* Ajustes: imágenes al alto de su fila, cierre en cuadro e índice sin choques */
+.side { overflow-y: auto; scrollbar-width: none; }
+.side::-webkit-scrollbar { display: none; }
+.side nav { gap: 2px; }
+.side nav { margin-bottom: 16px; }
+.side .foot { padding-top: 16px; border-top: 1px solid rgba(242, 191, 75, .25); }
+@media (max-height: 820px) { .side { padding: 18px 16px; } .side a { padding: 7px 10px; } .side .brand .bl { padding: 0 26px 4px; } .side .foot img { width: 110px; margin-bottom: 6px; } .side .brand .bl img { max-width: 150px; margin: 0 auto; } }
+@media (min-width: 1101px) {
+  .rol { grid-template-columns: 300px 1.1fr 1fr; }
+  .rol .img, .yt .img, .aud .plan .glow { align-self: stretch !important; height: auto; min-height: 100% !important; }
+  .rol .img img, .yt .img img, .aud .plan .glow > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
+  .yt .img.glow > img, .aud .plan .glow > img { inset: 3px !important; width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; }
+  .aud .plan { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(170px, 44%); }
+  .aud .plan .glow { max-width: none; justify-self: stretch; }
+  .yt { align-items: stretch; }
+}
+.cierre { margin: 64px 0 40px; border-radius: 26px; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 0 0 6px rgba(242, 191, 75, .08), 0 0 60px rgba(242, 191, 75, .35), 0 20px 50px rgba(0, 0, 0, .55); animation: pulso 4s ease-in-out infinite; }
+.cierre img { -webkit-mask-image: none !important; mask-image: none !important; }
+.cierre::after { -webkit-mask-image: none !important; mask-image: none !important; }
+@keyframes pulso { 0%, 100% { box-shadow: 0 0 0 6px rgba(242, 191, 75, .08), 0 0 40px rgba(242, 191, 75, .25), 0 20px 50px rgba(0, 0, 0, .55); } 50% { box-shadow: 0 0 0 6px rgba(242, 191, 75, .14), 0 0 80px rgba(242, 191, 75, .5), 0 20px 50px rgba(0, 0, 0, .55); } }
 </style>
 </head>
 <body>
 <aside class="side">
-  <div class="brand"><span class="bl"><img src="img/logo_boreal_dark.png" alt="Cerveza Boreal"></span><span>Heavy Up</span></div>
+  <div class="brand"><span class="bl"><img src="img/logo_boreal_dark.png" alt="Cerveza Boreal"></span></div>
   <div class="rule"></div>
   <nav>
     <a href="#resumen"><i>01</i>Resumen</a>
@@ -435,11 +456,11 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   </section>
 </main>
 
-<div class="cierre fx"><img src="img/cierre.webp" alt="Copas de Cerveza Boreal"><i class="bub"></i></div>
+<div class="wrap"><div class="cierre fx"><img src="img/cierre.webp" alt="Copas de Cerveza Boreal"><i class="bub"></i></div></div>
 <footer>Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</footer>
 </div>
 
-<script src="datos.js?v=202612150900"></script>
+<script src="datos.js?v=202612151000"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
