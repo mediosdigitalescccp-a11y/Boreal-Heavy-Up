@@ -37,10 +37,10 @@ p, li { text-align: justify; hyphens: none; }
 .side { position: fixed; inset: 0 auto 0 0; width: var(--side); z-index: 30; background: linear-gradient(180deg, rgba(10, 9, 8, .97), rgba(20, 17, 12, .97)); border-right: 1px solid rgba(242, 191, 75, .35); display: flex; flex-direction: column; padding: 26px 18px; }
 .side .brand { font-weight: 900; letter-spacing: .08em; font-size: 15px; line-height: 1.25; }
 .side .brand span { display: block; color: var(--gold); font-style: italic; font-size: 22px; }
-.side .brand .bl { background: #f6efe1; border-radius: 14px; padding: 10px 16px; margin-bottom: 10px; box-shadow: 0 0 0 1px rgba(242, 191, 75, .5); }
+.side .brand .bl { padding: 4px 18px 6px; margin-bottom: 6px; }
 .side .brand .bl img { width: 100%; display: block; }
-.hero .hb { position: absolute; top: 18px; right: 222px; z-index: 2; background: #f6efe1; border-radius: 14px; padding: 8px 14px; box-shadow: 0 0 0 1px rgba(242, 191, 75, .5); }
-.hero .hb img { width: 92px; display: block; }
+.hero .hb { position: absolute; top: 20px; right: 226px; z-index: 2; padding-right: 22px; border-right: 1px solid rgba(255, 255, 255, .45); }
+.hero .hb img { width: 96px; display: block; }
 .side .rule { width: 100%; margin: 14px 0 18px; }
 .side nav { display: grid; gap: 4px; }
 .side a { display: flex; align-items: center; gap: 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 10px; border-radius: 12px; transition: .25s; }
@@ -58,7 +58,8 @@ p, li { text-align: justify; hyphens: none; }
 .hero { position: relative; min-height: 600px; display: grid; align-items: center; overflow: hidden; border-bottom: 1px solid rgba(242, 191, 75, .35);
   background: radial-gradient(ellipse at 18% 25%, rgba(242, 191, 75, .28), transparent 45%), linear-gradient(90deg, #2c2b2a, #1d1c1b); }
 .hero .copas { position: absolute; left: 3%; top: 2%; height: 86%; aspect-ratio: 550 / 570; max-width: 46%; }
-.hero .copas img { width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block; filter: drop-shadow(0 10px 40px rgba(242, 191, 75, .25)); -webkit-mask-image: linear-gradient(0deg, transparent, #000 22%); mask-image: linear-gradient(0deg, transparent, #000 22%); }
+.hero .copas::after, .hero .copas .bub { -webkit-mask: url(img/portada_copas.webp) center top / contain no-repeat; mask: url(img/portada_copas.webp) center top / contain no-repeat; }
+.hero .copas img { width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block; -webkit-mask-image: linear-gradient(0deg, transparent, #000 22%); mask-image: linear-gradient(0deg, transparent, #000 22%); }
 .hero .txt { position: relative; margin-left: 46%; padding: 60px clamp(20px, 3vw, 48px) 110px 0; }
 .hero .k { font-size: 13px; letter-spacing: .32em; font-weight: 700; color: var(--muted); }
 .hero h1 { margin: 10px 0 6px; font-weight: 900; font-size: clamp(36px, 4.2vw, 60px); line-height: 1.04; text-transform: uppercase; }
@@ -160,6 +161,25 @@ section { padding: 64px 0 0; scroll-margin-top: 10px; }
 .cierre { margin-top: 40px; position: relative; }
 .cierre img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
 
+
+/* Hallazgos */
+.finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.find { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.find::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad); }
+.find small { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.find .t { margin: 10px 0 14px; font-size: 15px; text-align: justify; hyphens: none; }
+.find .t b { color: var(--gold2); }
+.find .op { margin: auto 0 0; padding-top: 14px; border-top: 1px dashed rgba(242, 191, 75, .35); font-size: 14px; color: var(--muted); text-align: justify; hyphens: none; }
+.find .op b { color: var(--gold); }
+@keyframes ola { from { background-position: 40% 100%; transform: translateY(6px); } to { background-position: 60% 100%; transform: translateY(0); } }
+/* Cierre animado */
+.cierre { overflow: hidden; }
+.cierre img { animation: cierre 16s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+@keyframes cierre { from { transform: scale(1); } to { transform: scale(1.05); } }
+.cierre::after { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
+@media (max-width: 1200px) { .finds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .finds { grid-template-columns: 1fr; } }
+
 /* Tablas */
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .tbl th { background: var(--grad); color: #1a1408; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 12px 14px; text-align: center; white-space: nowrap; }
@@ -203,16 +223,19 @@ section { padding: 64px 0 0; scroll-margin-top: 10px; }
 .cre .phone { width: 100%; max-width: 420px; justify-self: center; }
 .phone { border-radius: 26px; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 0 46px rgba(242, 191, 75, .28); background: #000; aspect-ratio: 9 / 16; }
 .phone video { width: 100%; height: 100%; display: block; object-fit: cover; }
-.cre-txt { display: flex; flex-direction: column; justify-content: center; }
+.cre-txt { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 6px; }
 .cre dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0 0; }
 .cre dl div { border: 1px solid rgba(242, 191, 75, .3); border-radius: 14px; padding: 14px 16px; background: rgba(0, 0, 0, .25); }
 .cre dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .cre dd { margin: 2px 0 0; font-size: 24px; font-weight: 800; color: var(--gold2); }
-.foam { margin-top: 18px; border-radius: 18px; overflow: hidden; min-height: 120px; flex: 1; background: url(img/espuma.webp) center 60% / cover; border: 1px solid var(--line); }
+.cre { position: relative; overflow: hidden; }
+.cre > .phone, .cre > .cre-txt { position: relative; z-index: 1; }
+.foam { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; z-index: 0; pointer-events: none; background: url(img/ola.webp) center bottom / cover no-repeat; animation: ola 12s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%); mask-image: linear-gradient(180deg, transparent, #000 45%); }
 
 /* Audiencia */
 .aud { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 20px; }
-.aud .plan { display: grid; grid-template-columns: 1fr 270px; gap: 18px; align-items: center; }
+.aud .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 42%); gap: 18px; align-items: center; }
+.aud .plan .glow { width: 100%; max-width: 280px; justify-self: end; }
 .aud .plan > div:last-child { position: relative; }
 .aud .plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
 .rows { display: grid; gap: 9px; }
@@ -259,6 +282,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   .hero .copas img { -webkit-mask-image: linear-gradient(0deg, transparent, #000 30%); mask-image: linear-gradient(0deg, transparent, #000 30%); }
   .hero .txt { margin: 0; padding: 330px 20px 100px; }
   .hero .hb { left: 16px; right: auto; top: 16px; } .hero .hb img { width: 70px; }
+  .cre { padding-bottom: 150px; } .foam { height: 190px; }
   .kpis, .avz, .g2, .rol, .donut, .cre, .yt, .aud { grid-template-columns: 1fr; }
   .rol .img { max-height: 300px; } .rol .card:last-child { grid-column: auto; }
   .yt .img { display: none; }
@@ -278,17 +302,18 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 </head>
 <body>
 <aside class="side">
-  <div class="brand"><span class="bl"><img src="img/logo_boreal.png" alt="Cerveza Boreal"></span><span>Heavy Up</span></div>
+  <div class="brand"><span class="bl"><img src="img/logo_boreal_dark.png" alt="Cerveza Boreal"></span><span>Heavy Up</span></div>
   <div class="rule"></div>
   <nav>
     <a href="#resumen"><i>01</i>Resumen</a>
     <a href="#racional"><i>02</i>Racional</a>
     <a href="#avance"><i>03</i>KPI vs avance</a>
-    <a href="#inversion"><i>04</i>Inversión</a>
-    <a href="#meta"><i>05</i>Meta</a>
-    <a href="#creativo"><i>06</i>Creativo</a>
-    <a href="#audiencia"><i>07</i>Audiencia</a>
-    <a href="#youtube"><i>08</i>YouTube</a>
+    <a href="#hallazgos"><i>04</i>Hallazgos</a>
+    <a href="#inversion"><i>05</i>Inversión</a>
+    <a href="#meta"><i>06</i>Meta</a>
+    <a href="#creativo"><i>07</i>Creativo</a>
+    <a href="#audiencia"><i>08</i>Audiencia</a>
+    <a href="#youtube"><i>09</i>YouTube</a>
   </nav>
   <div class="foot"><img src="img/logo_cccp_um.png" alt="CCCP UM">Datos al<b id="fecha2">—</b>Diciembre 2026</div>
 </aside>
@@ -296,7 +321,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
 <div class="main">
 <header class="hero" id="resumen">
   <div class="copas fx"><img src="img/portada_copas.webp" alt="Copas de Cerveza Boreal brindando"><i class="bub"></i></div>
-  <span class="hb"><img src="img/logo_boreal.png" alt="Cerveza Boreal"></span>
+  <span class="hb"><img src="img/logo_boreal_dark.png" alt="Cerveza Boreal"></span>
   <img class="um" src="img/logo_cccp_um.png" alt="CCCP UM">
   <div class="txt">
     <div class="k">CERVEZA BOREAL</div>
@@ -340,6 +365,13 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
       <div class="card"><div class="plat"><img class="lg" src="img/logo_meta.png" alt="Meta"><h3>Meta FB/IG</h3><span class="pill" style="color:var(--gold2)">Activa</span></div><div class="rings" id="r-meta"></div></div>
       <div class="card"><div class="plat"><svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg><h3>YouTube</h3><span class="pill" id="yt-pill">En aprobación</span></div><div class="rings" id="r-yt" style="--n:3"></div></div>
     </div>
+  </section>
+
+  <section id="hallazgos" class="reveal">
+    <h2 class="h2">Hallazgos <span>estratégicos</span></h2>
+    <div class="rule"></div>
+    <p class="lead">Primeras señales de la pauta para orientar la optimización del Heavy Up en la temporada de fiestas.</p>
+    <div class="finds" id="finds"></div>
   </section>
 
   <section id="inversion" class="reveal">
@@ -403,11 +435,11 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
   </section>
 </main>
 
-<div class="cierre"><img src="img/cierre.webp" alt="Copas de Cerveza Boreal"></div>
+<div class="cierre fx"><img src="img/cierre.webp" alt="Copas de Cerveza Boreal"><i class="bub"></i></div>
 <footer>Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</footer>
 </div>
 
-<script src="datos.js?v=202612142300"></script>
+<script src="datos.js?v=202612150900"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -521,7 +553,7 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
     ${c ? `<dl><div><dt>Alcance</dt><dd class="num">${F.int(c.alcance)}</dd></div><div><dt>Impresiones</dt><dd class="num">${F.int(c.impresiones)}</dd></div>
       ${c.interacciones >= 100 ? `<div><dt>Interacciones</dt><dd class="num">${F.int(c.interacciones)}</dd></div>` : ''}<div><dt>Fechas</dt><dd>${F.fecha(c.desde)}${c.hasta !== c.desde ? ' – ' + F.fecha(c.hasta) : ''}</dd></div>
       <div><dt>Reproducciones</dt><dd class="num">${F.int(M.reproducciones)}</dd></div><div><dt>Tasa de interacción</dt><dd class="num">${F.pct(c.impresiones ? c.interacciones / c.impresiones : 0)}</dd></div></dl>
-      <p class="note">Anuncio: ${c.anuncio}</p>` : ''}<div class="foam"></div></div>`;
+      <p class="note">Anuncio: ${c.anuncio}</p>` : ''}</div><div class="foam"></div>`;
 
   // Audiencia
   const lab = { male: 'Hombres', female: 'Mujeres', unknown: 'Desconocido' };
@@ -545,6 +577,20 @@ footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 2
     const n = b.parentElement.classList.contains('copas') ? 26 : 16;
     b.innerHTML = Array.from({ length: n }, () => { const z = 3 + Math.random() * 7; return `<b style="left:${8 + Math.random() * 84}%;width:${z}px;height:${z}px;animation-duration:${5 + Math.random() * 6}s;animation-delay:-${Math.random() * 10}s"></b>`; }).join('');
   });
+
+  // Hallazgos estratégicos
+  { const m = B.meta, au = B.audiencia, tot = (a) => a.reduce((t, x) => t + x.alcance, 0), sh = (a, n) => { const f = a.find((x) => x.nombre === n); return f ? f.alcance / tot(a) : 0; };
+    const ed = [...au.edad].sort((a, b) => b.alcance - a.alcance)[0], reg = au.region.map((x) => x.nombre.replace(' Department', ''));
+    const dias = B.diario.length, txtD = dias === 1 ? 'su primer día' : `sus primeros ${dias} días`;
+    const cards = [
+      ['Costo eficiente', `En ${txtD}, Meta compra impresiones a <b>${F.usd(m.cpm)}</b> de CPM, ${F.pct(1 - m.cpm / 0.26)} por debajo de los $0.26 del plan.`, 'Sostener la inversión diaria del bloque Sem 1–2 para que el menor costo se traduzca en más impresiones y alcance de lo planificado.'],
+      ['Conexión con la marca', `La pauta suma <b>${F.int(m.interacciones)}</b> interacciones, una tasa de <b>${F.pct(m.interacciones / m.impresiones)}</b> sobre ${F.int(m.impresiones)} impresiones: el contenido de celebración genera respuesta desde el arranque.`, 'Acompañar la pauta con gestión de comunidad y respuestas en comentarios para convertir la interacción en afinidad.'],
+      ['Video', `El spot de 15 s registra <b>${F.int(m.reproducciones)}</b> reproducciones, equivalentes al <b>${F.pct(m.reproducciones / m.impresiones)}</b> de las impresiones.`, 'Priorizar los formatos de video en Historias y Reels, y usar este aprendizaje al activar YouTube.'],
+      ['Audiencia', `El grupo de <b>${ed.nombre}</b> años concentra el <b>${F.pct(ed.alcance / tot(au.edad))}</b> del alcance y los hombres el <b>${F.pct(sh(au.genero, 'male'))}</b>.`, 'Reforzar el mensaje de reuniones y brindis de fin de año para el público de 25 a 44 años, núcleo de la marca en esta temporada.'],
+      ['Territorio', `${reg[0]} concentra el <b>${F.pct(au.region[0].alcance / tot(au.region))}</b> del alcance; le siguen ${reg.slice(1, 3).join(', ')} y ${reg[3]}.`, 'Mantener la cobertura nacional y revisar en la segunda semana los departamentos clave para la venta de Boreal.'],
+      ['YouTube', 'Los videos están en revisión por la plataforma; YouTube concentra el <b>40%</b> de la inversión del Heavy Up ($1,000).', 'Activar YouTube en cuanto se apruebe el spot y concentrar su entrega en las semanas previas a Navidad y Fin de Año.']
+    ];
+    el('finds').innerHTML = cards.map(([k, t, o]) => `<div class="card find"><small>${k}</small><p class="t">${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join(''); }
 
   // Animaciones al entrar en pantalla
   const count = (b) => { const n = +b.dataset.n, f = b.dataset.f, t0 = performance.now(), d = 1300;
