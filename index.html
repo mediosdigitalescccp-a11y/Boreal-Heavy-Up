@@ -353,6 +353,23 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 @keyframes caer { 0% { transform: translateY(0) scale(.5); opacity: 0; } 8% { transform: translateY(2px) scale(1, 1.05); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--d)) scale(.85, 1.35); opacity: 0; } }
 @keyframes escurrir { 0% { transform: scaleY(0); opacity: 0; } 12% { opacity: .95; } 65% { transform: scaleY(1); opacity: .95; } 100% { transform: scaleY(1) translateY(30px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .drips { display: none; } }
+
+/* Gráficos por día */
+.ch-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.ch-h h3 { margin: 0; }
+.seg { display: flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--line); background: rgba(0, 0, 0, .3); flex-wrap: wrap; }
+.seg button { font: 700 12px 'Montserrat', sans-serif; color: var(--muted); background: none; border: 0; padding: 6px 12px; border-radius: 99px; cursor: pointer; transition: .25s; }
+.seg button.on { background: var(--grad); color: #1a1408; }
+.cv { flex: 1; display: flex; align-items: flex-end; min-height: 230px; }
+.cv svg { width: 100%; height: auto; display: block; }
+.cv text { font-family: 'Montserrat', sans-serif; }
+.cv .empty { width: 100%; min-height: 230px; display: grid; place-items: center; text-align: center; border: 1px dashed rgba(242, 191, 75, .35); border-radius: 16px; color: var(--muted); font-size: 14px; padding: 18px; }
+.cv .empty b { display: block; color: var(--gold2); font-size: 15px; margin-bottom: 4px; }
+.charts2, .charts3 { margin-top: 20px; }
+.charts2 { display: grid; gap: 20px; }
+.charts3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1200px) { .charts3 { grid-template-columns: 1fr 1fr; } .charts3 > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .charts3, .charts2 { grid-template-columns: 1fr; } .charts3 > :last-child { grid-column: auto; } }
 </style>
 </head>
 <body>
@@ -446,7 +463,11 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     <div class="rule"></div>
     <div class="metas">
       <div class="card"><h3>Indicadores</h3><div class="mets" id="mets" style="margin-top:12px"></div></div>
-      <div class="card chart"><h3>Entrega diaria</h3><p class="note" style="margin:0 0 10px">Impresiones por día (barras) y alcance del día (punto). El alcance de cada día no se suma.</p><div id="diario"></div></div>
+      <div class="card chart"><div class="ch-h"><h3>Resultados por día</h3><div class="seg" id="seg-meta"></div></div><p class="note" id="n-meta" style="margin:0 0 10px"></p><div class="cv" id="c-meta"></div></div>
+    </div>
+    <div class="g2 charts2">
+      <div class="card chart"><h3>Alcance vs impresiones</h3><p class="note" style="margin:0 0 10px">Barra dorada: impresiones del día; barra clara: alcance del día. La distancia entre ambas es la frecuencia.</p><div class="cv" id="c-ai"></div></div>
+      <div class="card chart"><h3>Interacciones vs CPM</h3><p class="note" style="margin:0 0 10px">Barras: interacciones del día; línea: costo por mil impresiones (eje derecho).</p><div class="cv" id="c-icpm"></div></div>
     </div>
   </section>
 
@@ -486,6 +507,11 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       <div class="card"><h3>Estado de la pauta</h3><div id="yt-status"></div></div>
       <div class="img glow fx"><img src="img/lata.webp" alt="Lata de Cerveza Boreal"><i class="bub"></i></div>
     </div>
+    <div class="g3 charts3">
+      <div class="card chart"><h3>Views vs costo</h3><p class="note" style="margin:0 0 10px">Barras: views del día; línea: costo por view (eje derecho).</p><div class="cv" id="c-yvc"></div></div>
+      <div class="card chart"><h3>Views vs impresiones</h3><p class="note" style="margin:0 0 10px">Barra dorada: impresiones del día; barra clara: views. La relación entre ambas es el VTR.</p><div class="cv" id="c-yvi"></div></div>
+      <div class="card chart"><div class="ch-h"><h3>Resultados por día</h3><div class="seg" id="seg-yt"></div></div><p class="note" id="n-yt" style="margin:0 0 10px"></p><div class="cv" id="c-yd"></div></div>
+    </div>
   </section>
 </main>
 
@@ -493,7 +519,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 <footer class="wrap"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#b8821f" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#b8821f" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#b8821f"/></svg><p><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Uso interno; no distribuir sin autorización.</p></div></footer>
 </div>
 
-<script src="datos.js?v=202612151400"></script>
+<script src="datos.js?v=202612151500"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -584,21 +610,66 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
   ].filter(Boolean);
   el('mets').innerHTML = mets.map(([k, v, s]) => `<div class="met"><small>${k}</small><b class="num">${v}</b><span>${s}</span></div>`).join('');
 
-  // Entrega diaria
-  const drawDiario = () => {
-    const D = B.diario, W = Math.max(300, el('diario').clientWidth || 600), H = 250, P = { l: 48, r: 12, t: 22, b: 32 };
-    const mx = Math.max(...D.map((d) => d.impresiones), 1) * 1.15, bw = Math.min(64, (W - P.l - P.r) / Math.max(D.length, 1) * .6);
-    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / D.length, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx);
-    const ticks = [0, .25, .5, .75, 1].map((t) => mx * t);
-    el('diario').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entrega diaria en Meta">
-      ${ticks.map((t) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,.08)"/><text x="${P.l - 8}" y="${y(t) + 4}" text-anchor="end" fill="#948a75" font-size="11">${t >= 1000 ? Math.round(t / 1000) + 'K' : Math.round(t)}</text>`).join('')}
-      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${y(d.impresiones)}" width="${bw}" height="${y(0) - y(d.impresiones)}" rx="6" fill="url(#gg)"><title>${F.fecha(d.fecha)}${d.fecha === B.actualizado && enCurso ? ' (en curso)' : ''} · ${F.int(d.impresiones)} impresiones · alcance ${F.int(d.alcance)}</title></rect>
-        <circle cx="${x(i)}" cy="${y(d.alcance)}" r="6" fill="#fff" stroke="#b8821f" stroke-width="3"/>
-        <text x="${x(i)}" y="${y(d.impresiones) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${F.int(d.impresiones)}</text>
-        <text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="12" font-weight="600">${F.fecha(d.fecha)}</text>`).join('')}
-      <defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08f"/><stop offset="1" stop-color="#b8821f"/></linearGradient></defs></svg>`;
+  // ---------- Gráficos por día ----------
+  const K = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + ' M' : n >= 1000 ? Math.round(n / 1000) + 'K' : n >= 10 ? Math.round(n) : n === 0 ? 0 : n.toFixed(1);
+  const porDia = (rows) => { const m = {}; rows.forEach((r) => { const o = m[r.fecha] || (m[r.fecha] = { fecha: r.fecha }); for (const k in r) if (typeof r[k] === 'number') o[k] = k === 'alcance' || k === 'usuarios' ? Math.max(o[k] || 0, r[k]) : (o[k] || 0) + r[k]; }); return Object.values(m).sort((a, b) => a.fecha < b.fecha ? -1 : 1); };
+  const MD = porDia(B.diario).map((d) => ({ ...d, cpm: d.impresiones ? d.costo / d.impresiones * 1000 : 0 }));
+  const YD = porDia((B.youtube && B.youtube.diario) || []).map((d) => ({ ...d, cpv: d.views ? d.costo / d.views : 0 }));
+  const dlab = (d) => F.fecha(d.fecha) + (d.fecha === B.actualizado && enCurso ? '*' : '');
+  const GR = '<defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08f"/><stop offset="1" stop-color="#b8821f"/></linearGradient><linearGradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#d9c79a"/></linearGradient></defs>';
+  const frame = (id) => { const c = el(id), W = Math.max(300, c.clientWidth || 600), H = 250; return { c, W, H, P: { l: 50, r: 50, t: 26, b: 34 } }; };
+  const grid = (W, P, y, mx, fmt, side) => [0, .25, .5, .75, 1].map((t) => `${side ? '' : `<line x1="${P.l}" x2="${W - P.r}" y1="${y(mx * t)}" y2="${y(mx * t)}" stroke="rgba(255,255,255,.08)"/>`}<text x="${side ? W - P.r + 8 : P.l - 8}" y="${y(mx * t) + 4}" text-anchor="${side ? 'start' : 'end'}" fill="${side ? '#f6efe1' : '#948a75'}" font-size="11">${fmt(mx * t)}</text>`).join('');
+  const vacio = (id, msg) => { el(id).innerHTML = `<div class="empty"><div><b>${msg[0]}</b>${msg[1]}</div></div>`; };
+  const ev = (n, pw, min) => Math.max(1, Math.ceil(n * min / pw));
+  // Barras simples (con valor arriba)
+  const barras = (id, D, key, lab) => {
+    const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[key] || 0), 1) * 1.18;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(56, (W - P.l - P.r) / n * .62);
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab} por día">${GR}${grid(W, P, y, mx, K)}
+      ${D.map((d, i) => `<rect class="gb" x="${x(i) - bw / 2}" y="${y(d[key] || 0)}" width="${bw}" height="${y(0) - y(d[key] || 0)}" rx="6" fill="url(#gg)"><title>${dlab(d)} · ${F.int(d[key] || 0)} ${lab.toLowerCase()}</title></rect>
+      ${ev(n, W - P.l - P.r, 44) === 1 ? `<text x="${x(i)}" y="${y(d[key] || 0) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${K(d[key] || 0)}</text>` : ''}
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}</svg>`;
   };
-  drawDiario(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawDiario, 150); });
+  // Dos barras superpuestas (grande y pequeña)
+  const pares = (id, D, big, small, lb, ls, rel) => {
+    const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[big] || 0), 1) * 1.22;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(60, (W - P.l - P.r) / n * .66);
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lb} vs ${ls}">${GR}${grid(W, P, y, mx, K)}
+      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${y(d[big] || 0)}" width="${bw}" height="${y(0) - y(d[big] || 0)}" rx="6" fill="url(#gg)"><title>${dlab(d)} · ${lb}: ${F.int(d[big] || 0)}</title></rect>
+      <rect x="${x(i) - bw / 4}" y="${y(d[small] || 0)}" width="${bw / 2}" height="${y(0) - y(d[small] || 0)}" rx="4" fill="url(#gc)"><title>${dlab(d)} · ${ls}: ${F.int(d[small] || 0)}</title></rect>
+      ${ev(n, W - P.l - P.r, 78) === 1 ? `<text x="${x(i)}" y="${y(d[big] || 0) - 8}" text-anchor="middle" fill="#ffd979" font-size="11" font-weight="700">${rel(d)}</text>` : ''}
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}</svg>`;
+  };
+  // Barras + línea en eje derecho
+  const barLinea = (id, D, bk, lk, lb, ll, fl) => {
+    const { c, W, H, P } = frame(id); const n = D.length, mb = Math.max(...D.map((d) => d[bk] || 0), 1) * 1.18, ml = Math.max(...D.map((d) => d[lk] || 0), 1e-6) * 1.9;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, yb = (v) => P.t + (H - P.t - P.b) * (1 - v / mb), yl = (v) => P.t + (H - P.t - P.b) * (1 - v / ml), bw = Math.min(56, (W - P.l - P.r) / n * .62);
+    const pts = D.map((d, i) => `${x(i)},${yl(d[lk] || 0)}`).join(' ');
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lb} vs ${ll}">${GR}${grid(W, P, yb, mb, K)}${grid(W, P, yl, ml, fl, 1)}
+      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${yb(d[bk] || 0)}" width="${bw}" height="${yb(0) - yb(d[bk] || 0)}" rx="6" fill="url(#gg)" opacity=".9"><title>${dlab(d)} · ${lb}: ${F.int(d[bk] || 0)}</title></rect>
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}
+      ${n > 1 ? `<polyline points="${pts}" fill="none" stroke="#fff3c4" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
+      ${D.map((d, i) => `<circle cx="${x(i)}" cy="${yl(d[lk] || 0)}" r="5.5" fill="#1a1408" stroke="#fff3c4" stroke-width="2.5"><title>${dlab(d)} · ${ll}: ${fl(d[lk] || 0)}</title></circle>
+      ${ev(n, W - P.l - P.r, 52) === 1 ? `<text x="${x(i)}" y="${yl(d[lk] || 0) - 10}" text-anchor="middle" fill="#fff3c4" font-size="11" font-weight="700" stroke="#1a1408" stroke-width="3" paint-order="stroke">${fl(d[lk] || 0)}</text>` : ''}`).join('')}</svg>`;
+  };
+  const segm = (sid, nid, opts, draw) => { let k = 0; const s2 = el(sid);
+    s2.innerHTML = opts.map((o, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}">${o[1]}</button>`).join('');
+    s2.onclick = (e) => { const b2 = e.target.closest('button'); if (!b2) return; k = +b2.dataset.i; [...s2.children].forEach((x, i) => x.classList.toggle('on', i === k)); draw(opts[k]); el(nid).textContent = opts[k][2]; };
+    el(nid).textContent = opts[0][2]; return () => draw(opts[k]); };
+  const nota = enCurso ? ' *Día en curso.' : '';
+  const META_OPT = [['alcance', 'Alcance', 'Alcance de cada día; no se suma entre días.' + nota], ['impresiones', 'Impresiones', 'Impresiones entregadas por día.' + nota], ['reproducciones', 'Views', 'Reproducciones del video por día.' + nota], ['interacciones', 'Interacciones', 'Interacciones con la pauta por día.' + nota]];
+  const YT_OPT = [['usuarios', 'Usuarios', 'Usuarios únicos de cada día; no se suman entre días.' + nota], ['impresiones', 'Impresiones', 'Impresiones entregadas por día.' + nota], ['views', 'Views', 'Views del video por día.' + nota]];
+  const ytMsg = ['YouTube en aprobación', 'El gráfico se activará con los primeros datos. Meta del plan: 219,023 views y 2,000,000 impresiones.'];
+  const redrawMeta = segm('seg-meta', 'n-meta', META_OPT, (o) => barras('c-meta', MD, o[0], o[1]));
+  const redrawYt = segm('seg-yt', 'n-yt', YT_OPT, (o) => YD.length ? barras('c-yd', YD, o[0], o[1]) : vacio('c-yd', ytMsg));
+  const drawCharts = () => {
+    redrawMeta(); redrawYt();
+    pares('c-ai', MD, 'impresiones', 'alcance', 'Impresiones', 'Alcance', (d) => 'Frec. ' + (d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'));
+    barLinea('c-icpm', MD, 'interacciones', 'cpm', 'Interacciones', 'CPM', (v) => '$' + v.toFixed(2));
+    if (YD.length) { barLinea('c-yvc', YD, 'views', 'cpv', 'Views', 'Costo por view', (v) => '$' + v.toFixed(3)); pares('c-yvi', YD, 'impresiones', 'views', 'Impresiones', 'Views', (d) => 'VTR ' + (d.impresiones ? F.pct(d.views / d.impresiones) : '—')); }
+    else { vacio('c-yvc', ytMsg); vacio('c-yvi', ytMsg); }
+  };
+  drawCharts(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawCharts, 150); });
 
   // Creativo
   const c = B.creativos[0];
