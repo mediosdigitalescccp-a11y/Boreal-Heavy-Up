@@ -478,6 +478,26 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 .aud1 { grid-template-columns: minmax(0, 1fr) 260px !important; grid-auto-rows: minmax(382px, auto) !important; }
 .rol .full { min-height: 400px; }
 </style>
+<style id="tips-indice">
+/* Recuadro de datos */
+.btip { position: fixed; z-index: 999; pointer-events: none; min-width: 190px; max-width: 280px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(160deg, #241b0d, #120e08); border: 1px solid rgba(242, 191, 75, .55); box-shadow: 0 14px 34px rgba(0, 0, 0, .55); color: #f6efe1; font-family: 'Montserrat', sans-serif; font-size: 12px; line-height: 1.45; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.btip.on { opacity: 1; transform: none; }
+.btip b { display: block; font-size: 12.5px; font-weight: 800; color: #ffd979; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(242, 191, 75, .25); }
+.btip div { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
+.btip div span { color: #b9ad94; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.btip div.tt { margin-top: 4px; padding-top: 5px; border-top: 1px solid rgba(242, 191, 75, .2); color: #ffd979; }
+.btip em { display: block; font-style: normal; color: #b9ad94; font-weight: 500; margin-top: 4px; }
+.btip i.dm, .btip i.dy { width: 9px; height: 9px; border-radius: 3px; background: #e5b54a; display: inline-block; } .btip i.dy { background: #e0453a; }
+.btip { font-variant-numeric: tabular-nums; }
+svg .hit { fill: transparent; cursor: pointer; } svg .hit.hov { fill: rgba(255, 217, 121, .07); }
+.mx-t[data-tip] { cursor: pointer; } .mx-t.hov { border-color: rgba(242, 191, 75, .7); }
+svg text { font-family: 'Montserrat', sans-serif; }
+/* Índice desplegable */
+.side a.sub { max-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; overflow: hidden; transition: max-height .3s ease, opacity .25s ease, padding .3s ease; }
+.side a.sub.show { max-height: 34px; padding-top: 4px !important; padding-bottom: 4px !important; opacity: 1; }
+.side a.grp::after { content: ''; margin-left: auto; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .25s; opacity: .7; }
+.side a.grp.open::after { transform: rotate(45deg); }
+</style>
 </head>
 <body>
 <aside class="side">
@@ -671,7 +691,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
 <footer class="wrap"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#b8821f" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#b8821f" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#b8821f"/></svg><p><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Uso interno; no distribuir sin autorización.</p></div></footer>
 </div>
 
-<script src="datos.js?v=202612152100"></script>
+<script src="datos.js?v=202612152200"></script>
 <script>
 (() => {
   const B = window.BH, M = B.meta;
@@ -787,7 +807,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     M.reproducciones >= 100 && ['play', 'Reproducciones', M.reproducciones, 'int', `${F.pct(M.reproducciones / M.impresiones)} de las impresiones`, M.reproducciones / M.impresiones],
     M.clics >= 100 && ['click', 'Clics', M.clics, 'int', 'en el enlace', 0],
   ].filter(Boolean);
-  const tileHTML = ([ic, k, v, f, sub, pr]) => `<div class="mx-t">${ico(ic)}<div><small>${k}</small>${f === 'pct' ? `<b>${F.pct(v)}</b>` : `<b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b>`}<span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`;
+  const tileHTML = ([ic, k, v, f, sub, pr]) => `<div class="mx-t" data-tip="<b>${k}</b>${f === 'pct' ? F.pct(v) : f === 'usd' ? F.usd(v) : F.int(v)}<em>${sub}</em>">${ico(ic)}<div><small>${k}</small>${f === 'pct' ? `<b>${F.pct(v)}</b>` : `<b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b>`}<span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`;
   if (ytOn) {
     const pV = Math.min(1, YV / PLAN.yt.views), vtrY = YI ? YV / YI : 0, ahY = 1 - Y.cpm / PLAN.yt.cpm;
     const heroY = `<div class="mx-hero"><div class="mx-ring"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${RR}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="v" cx="65" cy="65" r="${RR}" fill="none" stroke="url(#gmy)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CC}" stroke-dashoffset="${CC}" data-o="${CC * (1 - Math.max(pV, .015))}" transform="rotate(-90 65 65)"/><defs><linearGradient id="gmy" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9a032"/></linearGradient></defs></svg><div class="mx-c">${ico('play')}<b>${F.pct(YV / PLAN.yt.views)}</b><span>de la meta de views</span></div></div>
@@ -803,7 +823,7 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     ].filter(Boolean);
     el('mets-yt').innerHTML = heroY + tY.map(tileHTML).join('');
   }
-  el('mets').innerHTML = hero + tiles.map(([ic, k, v, f, sub, pr]) => `<div class="mx-t">${ico(ic)}<div><small>${k}</small><b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b><span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`).join('');
+  el('mets').innerHTML = hero + tiles.map(([ic, k, v, f, sub, pr]) => `<div class="mx-t" data-tip="<b>${k}</b>${f === 'pct' ? F.pct(v) : f === 'usd' ? F.usd(v) : F.int(v)}<em>${sub}</em>">${ico(ic)}<div><small>${k}</small><b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b><span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`).join('');
 
   // ---------- Gráficos por día ----------
   const K = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + ' M' : n >= 1000 ? Math.round(n / 1000) + 'K' : n >= 10 ? Math.round(n) : n === 0 ? 0 : n.toFixed(1);
@@ -816,24 +836,30 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
   const grid = (W, P, y, mx, fmt, side) => [0, .25, .5, .75, 1].map((t) => `${side ? '' : `<line x1="${P.l}" x2="${W - P.r}" y1="${y(mx * t)}" y2="${y(mx * t)}" stroke="rgba(255,255,255,.08)"/>`}<text x="${side ? W - P.r + 8 : P.l - 8}" y="${y(mx * t) + 4}" text-anchor="${side ? 'start' : 'end'}" fill="${side ? '#f6efe1' : '#948a75'}" font-size="11">${fmt(mx * t)}</text>`).join('');
   const vacio = (id, msg) => { el(id).innerHTML = `<div class="empty"><div><b>${msg[0]}</b>${msg[1]}</div></div>`; };
   const ev = (n, pw, min) => Math.max(1, Math.ceil(n * min / pw));
+  // Detalle por día al pasar o tocar
+  const fmtU = (v) => '$' + (v >= 100 ? F.int(Math.round(v)) : v.toFixed(2));
+  const tipM = (d) => `<b>${dlab(d)} · Meta</b><div><span>Alcance</span>${F.int(d.alcance || 0)}</div><div><span>Impresiones</span>${F.int(d.impresiones || 0)}</div><div><span>Frecuencia</span>${d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'}</div><div><span>Views</span>${F.int(d.reproducciones || 0)}</div><div><span>Interacciones</span>${F.int(d.interacciones || 0)}</div><div><span>Inversión</span>${fmtU(d.costo || 0)}</div><div><span>CPM</span>$${(d.cpm || 0).toFixed(2)}</div>`;
+  const tipY = (d) => `<b>${dlab(d)} · YouTube</b><div><span>Usuarios únicos</span>${F.int(d.usuarios || 0)}</div><div><span>Impresiones</span>${F.int(d.impresiones || 0)}</div><div><span>Views</span>${F.int(d.views || 0)}</div><div><span>VTR</span>${d.impresiones ? F.pct(d.views / d.impresiones) : '—'}</div><div><span>Inversión</span>${fmtU(d.costo || 0)}</div><div><span>Costo por view</span>$${(d.cpv || 0).toFixed(3)}</div>`;
+  const TIPF = (D) => D === MD ? tipM : tipY;
+  const hits = (D, n, W, H, P, fn) => D.map((d, i) => { const cw = (W - P.l - P.r) / n; return `<rect class="hit" x="${P.l + i * cw}" y="${P.t - 14}" width="${cw}" height="${H - P.t - P.b + 14}" data-tip="${fn(d).replace(/"/g, '&quot;')}"/>`; }).join('');
   // Barras simples (con valor arriba)
   const barras = (id, D, key, lab) => {
     const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[key] || 0), 1) * 1.18;
     const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(56, (W - P.l - P.r) / n * .62);
     c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab} por día">${GR}${grid(W, P, y, mx, K)}
-      ${D.map((d, i) => `<rect class="gb" x="${x(i) - bw / 2}" y="${y(d[key] || 0)}" width="${bw}" height="${y(0) - y(d[key] || 0)}" rx="6" fill="url(#gg)"><title>${dlab(d)} · ${F.int(d[key] || 0)} ${lab.toLowerCase()}</title></rect>
+      ${D.map((d, i) => `<rect class="gb" x="${x(i) - bw / 2}" y="${y(d[key] || 0)}" width="${bw}" height="${y(0) - y(d[key] || 0)}" rx="6" fill="url(#gg)"></rect>
       ${ev(n, W - P.l - P.r, 44) === 1 ? `<text x="${x(i)}" y="${y(d[key] || 0) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${K(d[key] || 0)}</text>` : ''}
-      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}</svg>`;
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}${hits(D, n, W, H, P, TIPF(D))}</svg>`;
   };
   // Dos barras superpuestas (grande y pequeña)
   const pares = (id, D, big, small, lb, ls, rel) => {
     const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[big] || 0), 1) * 1.22;
     const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(60, (W - P.l - P.r) / n * .66);
     c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lb} vs ${ls}">${GR}${grid(W, P, y, mx, K)}
-      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${y(d[big] || 0)}" width="${bw}" height="${y(0) - y(d[big] || 0)}" rx="6" fill="url(#gg)"><title>${dlab(d)} · ${lb}: ${F.int(d[big] || 0)}</title></rect>
-      <rect x="${x(i) - bw / 4}" y="${y(d[small] || 0)}" width="${bw / 2}" height="${y(0) - y(d[small] || 0)}" rx="4" fill="url(#gc)"><title>${dlab(d)} · ${ls}: ${F.int(d[small] || 0)}</title></rect>
+      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${y(d[big] || 0)}" width="${bw}" height="${y(0) - y(d[big] || 0)}" rx="6" fill="url(#gg)"></rect>
+      <rect x="${x(i) - bw / 4}" y="${y(d[small] || 0)}" width="${bw / 2}" height="${y(0) - y(d[small] || 0)}" rx="4" fill="url(#gc)"></rect>
       ${ev(n, W - P.l - P.r, 78) === 1 ? `<text x="${x(i)}" y="${y(d[big] || 0) - 8}" text-anchor="middle" fill="#ffd979" font-size="11" font-weight="700">${rel(d)}</text>` : ''}
-      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}</svg>`;
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}${hits(D, n, W, H, P, TIPF(D))}</svg>`;
   };
   // Barras + línea en eje derecho
   const barLinea = (id, D, bk, lk, lb, ll, fl) => {
@@ -841,11 +867,11 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, yb = (v) => P.t + (H - P.t - P.b) * (1 - v / mb), yl = (v) => P.t + (H - P.t - P.b) * (1 - v / ml), bw = Math.min(56, (W - P.l - P.r) / n * .62);
     const pts = D.map((d, i) => `${x(i)},${yl(d[lk] || 0)}`).join(' ');
     c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lb} vs ${ll}">${GR}${grid(W, P, yb, mb, K)}${grid(W, P, yl, ml, fl, 1)}
-      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${yb(d[bk] || 0)}" width="${bw}" height="${yb(0) - yb(d[bk] || 0)}" rx="6" fill="url(#gg)" opacity=".9"><title>${dlab(d)} · ${lb}: ${F.int(d[bk] || 0)}</title></rect>
+      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${yb(d[bk] || 0)}" width="${bw}" height="${yb(0) - yb(d[bk] || 0)}" rx="6" fill="url(#gg)" opacity=".9"></rect>
       ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}
       ${n > 1 ? `<polyline points="${pts}" fill="none" stroke="#fff3c4" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
-      ${D.map((d, i) => `<circle cx="${x(i)}" cy="${yl(d[lk] || 0)}" r="5.5" fill="#1a1408" stroke="#fff3c4" stroke-width="2.5"><title>${dlab(d)} · ${ll}: ${fl(d[lk] || 0)}</title></circle>
-      ${ev(n, W - P.l - P.r, 52) === 1 ? `<text x="${x(i)}" y="${yl(d[lk] || 0) - 10}" text-anchor="middle" fill="#fff3c4" font-size="11" font-weight="700" stroke="#1a1408" stroke-width="3" paint-order="stroke">${fl(d[lk] || 0)}</text>` : ''}`).join('')}</svg>`;
+      ${D.map((d, i) => `<circle cx="${x(i)}" cy="${yl(d[lk] || 0)}" r="5.5" fill="#1a1408" stroke="#fff3c4" stroke-width="2.5"></circle>
+      ${ev(n, W - P.l - P.r, 52) === 1 ? `<text x="${x(i)}" y="${yl(d[lk] || 0) - 10}" text-anchor="middle" fill="#fff3c4" font-size="11" font-weight="700" stroke="#1a1408" stroke-width="3" paint-order="stroke">${fl(d[lk] || 0)}</text>` : ''}`).join('')}${hits(D, n, W, H, P, TIPF(D))}</svg>`;
   };
   const segm = (sid, nid, opts, draw) => { let k = 0; const s2 = el(sid);
     s2.innerHTML = opts.map((o, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}">${o[1]}</button>`).join('');
@@ -864,10 +890,10 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
     const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[km] + d[ky]), 1e-6) * 1.2;
     const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(64, (W - P.l - P.r) / n * .6);
     c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entrega por plataforma"><defs><linearGradient id="gy" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#c4302b"/></linearGradient></defs>${GR}${grid(W, P, y, mx, fmt)}
-      ${D.map((d, i) => { const t = d[km] + d[ky]; return `<rect x="${x(i) - bw / 2}" y="${y(d[km])}" width="${bw}" height="${y(0) - y(d[km])}" rx="5" fill="url(#gg)"><title>${dlab(d)} · Meta: ${fmt(d[km])}</title></rect>
-      ${d[ky] ? `<rect x="${x(i) - bw / 2}" y="${y(t)}" width="${bw}" height="${y(d[km]) - y(t)}" rx="5" fill="url(#gy)"><title>${dlab(d)} · YouTube: ${fmt(d[ky])}</title></rect>` : ''}
+      ${D.map((d, i) => { const t = d[km] + d[ky]; return `<rect x="${x(i) - bw / 2}" y="${y(d[km])}" width="${bw}" height="${y(0) - y(d[km])}" rx="5" fill="url(#gg)"></rect>
+      ${d[ky] ? `<rect x="${x(i) - bw / 2}" y="${y(t)}" width="${bw}" height="${y(d[km]) - y(t)}" rx="5" fill="url(#gy)"></rect>` : ''}
       ${ev(n, W - P.l - P.r, 50) === 1 ? `<text x="${x(i)}" y="${y(t) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${fmt(t)}</text>` : ''}
-      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`; }).join('')}</svg>`;
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`; }).join('')}${hits(D, n, W, H, P, (d) => `<b>${dlab(d)}</b><div><span><i class="dm"></i>Meta</span>${fmt(d[km])}</div><div><span><i class="dy"></i>YouTube</span>${fmt(d[ky])}</div><div class="tt"><span>Total</span>${fmt(d[km] + d[ky])}</div>`)}</svg>`;
   };
   const PF_OPT = [['imp', 'Impresiones', 'Impresiones por día en Meta y YouTube.' + nota], ['cost', 'Inversión', 'Inversión por día en Meta y YouTube (USD, sin comisión ni IVA).' + nota]];
   const redrawPf = segm('seg-pf', 'n-pf', PF_OPT, (o) => o[0] === 'imp' ? apilado('c-pf', PF, 'mi', 'yi', K) : apilado('c-pf', PF, 'mc', 'yc', (v) => '$' + (v >= 100 ? Math.round(v) : v.toFixed(2))));
@@ -1005,6 +1031,33 @@ footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align
       if (l.classList.contains('sub')) l.classList.toggle('on', !!sub && h === sub.id);
       else { l.classList.toggle('on', h === sec.id && !sub); l.classList.toggle('par', h === sec.id && !!sub); } }); };
   addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(upd); }, { passive: true }); upd();
+})();
+</script>
+
+<script>
+(() => {
+  // Recuadro de datos (gráficos y métricas)
+  const tip = document.createElement('div'); tip.className = 'btip'; document.body.append(tip);
+  let cur = null;
+  const place = (x, y) => { const r = tip.getBoundingClientRect(); let L = x + 16, T = y + 16;
+    if (L + r.width > innerWidth - 8) L = x - r.width - 16; if (L < 8) L = 8;
+    if (T + r.height > innerHeight - 8) T = y - r.height - 16; if (T < 8) T = 8;
+    tip.style.left = L + 'px'; tip.style.top = T + 'px'; };
+  const show = (t, x, y) => { if (cur && cur !== t) cur.classList.remove('hov'); cur = t; t.classList.add('hov'); tip.innerHTML = t.getAttribute('data-tip'); tip.classList.add('on'); place(x, y); };
+  const hide = () => { if (cur) cur.classList.remove('hov'); cur = null; tip.classList.remove('on'); };
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t, e.clientX, e.clientY); else if (cur) hide(); });
+  document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) { if (cur === t && e.pointerType !== 'mouse') hide(); else show(t, e.clientX, e.clientY); } else hide(); });
+  addEventListener('scroll', () => { if (cur) hide(); }, { passive: true });
+
+  // Índice: las subdivisiones se abren al tocar la sección o al llegar a ella
+  const nav = document.querySelector('.side nav'); if (!nav) return;
+  const grupos = [...nav.querySelectorAll('a:not(.sub)')].filter((a) => a.nextElementSibling && a.nextElementSibling.classList.contains('sub'));
+  const subsDe = (a) => { const r = []; let n = a.nextElementSibling; while (n && n.classList.contains('sub')) { r.push(n); n = n.nextElementSibling; } return r; };
+  const abrir = (g, v) => { g.classList.toggle('open', v); subsDe(g).forEach((x) => x.classList.toggle('show', v)); };
+  grupos.forEach((g) => { g.classList.add('grp'); g.addEventListener('click', () => { const v = !g.classList.contains('open'); grupos.forEach((o) => abrir(o, o === g ? v : false)); }); });
+  let last = null;
+  new MutationObserver(() => { const g = grupos.find((x) => x.classList.contains('on') || x.classList.contains('par')) || null; if (g !== last) { last = g; grupos.forEach((o) => abrir(o, o === g)); } })
+    .observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>
