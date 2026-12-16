@@ -553,7 +553,7 @@ svg text { font-family: 'Montserrat', sans-serif; }
         <div class="rule"></div>
         <p class="lead" style="margin:0">La temporada de fiestas es una oportunidad estratégica para fortalecer la conexión de Boreal con sus consumidores, acompañando los momentos de celebración y encuentro. Esta implementación amplifica la presencia de la marca, fortalece su afinidad y la mantiene relevante en la mente del consumidor.</p>
         <div class="eco">
-          <div><b><img class="lg" src="img/logo_meta.png" alt="Meta">Meta</b><p>Generación de alcance, interacción y consumo de video. Contenido: post y video de momentos de consumo.</p></div>
+          <div><b><img class="lg" src="img/logo_meta.png?v=2" alt="Meta">Meta</b><p>Generación de alcance, interacción y consumo de video. Contenido: post y video de momentos de consumo.</p></div>
           <div><b><svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg>YouTube</b><p>Visualización completa del spot y recordación de marca. Contenido: spot de 30 segundos.</p></div>
         </div>
       </div>
@@ -578,7 +578,7 @@ svg text { font-family: 'Montserrat', sans-serif; }
     <div class="rule"></div>
     <p class="lead">Cumplimiento de cada indicador planificado para el periodo completo de campaña. El anillo muestra el porcentaje alcanzado a la fecha. *Presupuesto no incluye comisión ni IVA.</p>
     <div class="avz">
-      <div class="card"><div class="plat"><img class="lg" src="img/logo_meta.png" alt="Meta"><h3>Meta FB/IG</h3><span class="pill" style="color:var(--gold2)">Activa</span></div><div class="rings" id="r-meta"></div></div>
+      <div class="card"><div class="plat"><img class="lg" src="img/logo_meta.png?v=2" alt="Meta"><h3>Meta FB/IG</h3><span class="pill" style="color:var(--gold2)">Activa</span></div><div class="rings" id="r-meta"></div></div>
       <div class="card"><div class="plat"><svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg><h3>YouTube</h3><span class="pill" id="yt-pill">En aprobación</span></div><div class="rings" id="r-yt" style="--n:3"></div></div>
     </div>
   </section>
@@ -606,7 +606,7 @@ svg text { font-family: 'Montserrat', sans-serif; }
   </section>
 
   <section id="meta" class="reveal">
-    <h2 class="h2 pf-h"><img class="lg" src="img/logo_meta.png" alt=""><span>Meta</span> · Facebook e Instagram</h2>
+    <h2 class="h2 pf-h"><img class="lg" src="img/logo_meta.png?v=2" alt=""><span>Meta</span> · Facebook e Instagram</h2>
     <div class="rule"></div>
     <div class="blk" id="meta-met">
     <h3 class="sub-t">Métricas</h3>
@@ -709,7 +709,7 @@ svg text { font-family: 'Montserrat', sans-serif; }
     fecha: (s) => { const [y, m, d] = s.split('-'); return +d + ' ' + MES[+m - 1]; },
   };
   const el = (id) => document.getElementById(id);
-  const icoMeta = '<img class="lg" src="img/logo_meta.png" alt="Meta">';
+  const icoMeta = '<img class="lg" src="img/logo_meta.png?v=2" alt="Meta">';
   const icoYt = '<svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg>';
   const enCurso = B.en_curso, ytOn = B.youtube.activo;
   el('fecha').textContent = F.fecha(B.actualizado) + (enCurso ? ' (en curso)' : '');
